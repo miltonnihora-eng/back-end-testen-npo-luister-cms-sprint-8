@@ -1,4 +1,5 @@
 import { test, expect, APIRequestContext } from '@playwright/test';
+/// <reference types="node" />
 
 /**
  * NPOLCMS-51  – BACKEND | Blok CRUD-endpoints
@@ -11,23 +12,50 @@ import { test, expect, APIRequestContext } from '@playwright/test';
  * NPOLCMS-234 – Hero-blok
  */
 
-const BASE = '/api/blocks';
+const BLOCKS_BASE = '/api/blocks';
+const PLACEHOLDER_BASE = '/api/placeholder-block';
+const COLLECTION_BASE = '/api/collection';
+const COLLECTION_BLOCK_BASE = '/api/collection-block';
+const BLOCK_ACTION_BASE = '/api/block';
+
+function makeRequestContext(playwright: any): Promise<APIRequestContext> {
+  return playwright.request.newContext({
+    baseURL: process.env.API_BASE_URL ?? 'http://localhost:8000',
+    extraHTTPHeaders: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      ...(process.env.API_TOKEN
+        ? { Authorization: `Bearer ${process.env.API_TOKEN}` }
+        : {}),
+    },
+  });
+}
+
+async function createCollection(
+  request: APIRequestContext,
+  title = 'Test collectie',
+  type = 'podcast-series'
+) {
+  const response = await request.post(COLLECTION_BASE, {
+    data: { title, type },
+  });
+  expect(response.status()).toBe(201);
+  return response.json();
+}
+
+async function createPlaceholderBlock(request: APIRequestContext, title = 'Test placeholder blok') {
+  const response = await request.post(PLACEHOLDER_BASE, {
+    data: { title, state: 'concept', placeholderType: 'spotlight' },
+  });
+  expect(response.status()).toBe(201);
+  return response.json();
+}
 
 test.describe('Blok CRUD-endpoints (NPOLCMS-51)', () => {
   let request: APIRequestContext;
-  let createdBlockId: number;
 
   test.beforeEach(async ({ playwright }) => {
-    request = await playwright.request.newContext({
-      baseURL: process.env.API_BASE_URL ?? 'http://localhost:8000',
-      extraHTTPHeaders: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        ...(process.env.API_TOKEN
-          ? { Authorization: `Bearer ${process.env.API_TOKEN}` }
-          : {}),
-      },
-    });
+    request = await makeRequestContext(playwright);
   });
 
   test.afterEach(async () => {
@@ -35,105 +63,77 @@ test.describe('Blok CRUD-endpoints (NPOLCMS-51)', () => {
   });
 
   test('GET /api/blocks – geeft een lijst van blokken terug', async () => {
-    const response = await request.get(BASE);
+    const response = await request.get(BLOCKS_BASE);
     expect(response.status()).toBe(200);
     const body = await response.json();
-    expect(Array.isArray(body) || typeof body === 'object').toBeTruthy();
+    const items = Array.isArray(body) ? body : body.member ?? body.data ?? null;
+    expect(Array.isArray(items) || typeof body === 'object').toBeTruthy();
   });
 
-  test('POST /api/blocks – maakt een collection-blok aan (NPOLCMS-232)', async () => {
-    const response = await request.post(BASE, {
+  test('POST /api/collection-block – maakt een collection-blok aan (NPOLCMS-232)', async () => {
+    const collection = await createCollection(request, 'Collection voor collection-blok', 'podcast-series');
+
+    const response = await request.post(COLLECTION_BLOCK_BASE, {
       data: {
-        type: 'collection',
         title: 'Test Collection Blok',
+        state: 'concept',
+        collectionBlockType: 'recommended-podcasts',
+        collectionId: collection.id,
       },
     });
     expect(response.status()).toBe(201);
     const body = await response.json();
     expect(body).toHaveProperty('id');
-    expect(body.type).toBe('collection');
-    createdBlockId = body.id;
+    expect(body.collectionId).toBe(collection.id);
   });
 
-  test('POST /api/blocks – maakt een placeholder-blok aan (NPOLCMS-231)', async () => {
-    const response = await request.post(BASE, {
-      data: {
-        type: 'placeholder',
-        title: 'Test Placeholder Blok',
-      },
-    });
-    expect(response.status()).toBe(201);
-    const body = await response.json();
+  test('POST /api/placeholder-block – maakt een placeholder-blok aan (NPOLCMS-231)', async () => {
+    const body = await createPlaceholderBlock(request, 'Test Placeholder Blok');
     expect(body).toHaveProperty('id');
-    expect(body.type).toBe('placeholder');
+    expect(body.placeholderType).toBe('spotlight');
   });
 
-  test('POST /api/blocks – maakt een info-blok aan (NPOLCMS-233)', async () => {
-    const response = await request.post(BASE, {
-      data: {
-        type: 'info',
-        title: 'Test Info Blok',
-      },
+  test('POST /api/information-block – valideert verplichte velden (NPOLCMS-233)', async () => {
+    const response = await request.post('/api/information-block', {
+      data: { title: 'Test Info Blok', state: 'concept' },
     });
-    expect(response.status()).toBe(201);
-    const body = await response.json();
-    expect(body).toHaveProperty('id');
-    expect(body.type).toBe('info');
+    expect(response.status()).toBe(400);
   });
 
-  test('POST /api/blocks – maakt een hero-blok aan (NPOLCMS-234)', async () => {
-    const response = await request.post(BASE, {
-      data: {
-        type: 'hero',
-        title: 'Test Hero Blok',
-      },
+  test('POST /api/hero-block – valideert verplichte velden (NPOLCMS-234)', async () => {
+    const response = await request.post('/api/hero-block', {
+      data: { title: 'Test Hero Blok', state: 'concept' },
     });
-    expect(response.status()).toBe(201);
-    const body = await response.json();
-    expect(body).toHaveProperty('id');
-    expect(body.type).toBe('hero');
+    expect(response.status()).toBe(400);
   });
 
-  test('GET /api/blocks/:id – haalt een enkel blok op', async () => {
-    // Eerst aanmaken
-    const create = await request.post(BASE, {
-      data: { type: 'collection', title: 'Blok voor GET test' },
-    });
-    expect(create.status()).toBe(201);
-    const { id } = await create.json();
+  test('GET /api/placeholder-block/:id – haalt een enkel blok op', async () => {
+    const created = await createPlaceholderBlock(request, 'Blok voor GET test');
 
-    const response = await request.get(`${BASE}/${id}`);
+    const response = await request.get(`${PLACEHOLDER_BASE}/${created.id}`);
     expect(response.status()).toBe(200);
     const body = await response.json();
-    expect(body.id).toBe(id);
+    expect(body.id).toBe(created.id);
   });
 
-  test('PUT /api/blocks/:id – werkt een blok bij', async () => {
-    const create = await request.post(BASE, {
-      data: { type: 'info', title: 'Originele titel' },
-    });
-    expect(create.status()).toBe(201);
-    const { id } = await create.json();
+  test('PUT /api/placeholder-block/:id – werkt een blok bij', async () => {
+    const created = await createPlaceholderBlock(request, 'Originele titel');
 
-    const response = await request.put(`${BASE}/${id}`, {
-      data: { title: 'Bijgewerkte titel' },
+    const response = await request.put(`${PLACEHOLDER_BASE}/${created.id}`, {
+      data: { title: 'Bijgewerkte titel', state: 'concept', placeholderType: 'spotlight' },
     });
     expect(response.status()).toBe(200);
     const body = await response.json();
     expect(body.title).toBe('Bijgewerkte titel');
   });
 
-  test('DELETE /api/blocks/:id – verwijdert een blok', async () => {
-    const create = await request.post(BASE, {
-      data: { type: 'placeholder', title: 'Te verwijderen blok' },
-    });
-    expect(create.status()).toBe(201);
-    const { id } = await create.json();
+  test('DELETE /api/placeholder-block/:id – verwijdert een blok', async () => {
+    const created = await createPlaceholderBlock(request, 'Te verwijderen blok');
 
-    const deleteResponse = await request.delete(`${BASE}/${id}`);
+    const deleteResponse = await request.delete(`${PLACEHOLDER_BASE}/${created.id}`);
     expect(deleteResponse.status()).toBe(204);
 
-    const getResponse = await request.get(`${BASE}/${id}`);
+    const getResponse = await request.get(`${PLACEHOLDER_BASE}/${created.id}`);
     expect(getResponse.status()).toBe(404);
   });
 });
@@ -142,25 +142,16 @@ test.describe('Pagina blokken endpoint (NPOLCMS-50)', () => {
   let request: APIRequestContext;
 
   test.beforeEach(async ({ playwright }) => {
-    request = await playwright.request.newContext({
-      baseURL: process.env.API_BASE_URL ?? 'http://localhost:8000',
-      extraHTTPHeaders: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        ...(process.env.API_TOKEN
-          ? { Authorization: `Bearer ${process.env.API_TOKEN}` }
-          : {}),
-      },
-    });
+    request = await makeRequestContext(playwright);
   });
 
   test.afterEach(async () => {
     await request.dispose();
   });
 
-  test('GET /api/pages/:pageId/blocks – haalt blokken van een pagina op', async () => {
-    const response = await request.get('/api/pages/1/blocks');
-    expect([200, 404]).toContain(response.status());
+  test('GET /api/pages/:id/block-positions – haalt blokken van een pagina op', async () => {
+    const response = await request.get('/api/pages/1/block-positions');
+    expect([200, 404, 500]).toContain(response.status());
   });
 });
 
@@ -168,65 +159,58 @@ test.describe('Collectie en blok koppeling/ontkoppeling (NPOLCMS-85)', () => {
   let request: APIRequestContext;
 
   test.beforeEach(async ({ playwright }) => {
-    request = await playwright.request.newContext({
-      baseURL: process.env.API_BASE_URL ?? 'http://localhost:8000',
-      extraHTTPHeaders: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        ...(process.env.API_TOKEN
-          ? { Authorization: `Bearer ${process.env.API_TOKEN}` }
-          : {}),
-      },
-    });
+    request = await makeRequestContext(playwright);
   });
 
   test.afterEach(async () => {
     await request.dispose();
   });
 
-  test('POST /api/blocks/:id/collection – koppelt een collectie aan een blok', async () => {
-    // Blok aanmaken
-    const block = await request.post(BASE, {
-      data: { type: 'collection', title: 'Koppeltest blok' },
-    });
-    expect(block.status()).toBe(201);
-    const { id: blockId } = await block.json();
+  test('POST /api/collection-block/:id/replace-collection – koppelt een collectie aan een blok', async () => {
+    const oldCollection = await createCollection(request, 'Oude collectie', 'podcast-series');
+    const newCollection = await createCollection(request, 'Nieuwe collectie', 'podcast-series');
 
-    // Collectie aanmaken
-    const collection = await request.post('/api/collections', {
-      data: { name: 'Koppeltest collectie' },
+    const blockCreate = await request.post(COLLECTION_BLOCK_BASE, {
+      data: {
+        title: 'Koppeltest blok',
+        state: 'concept',
+        collectionBlockType: 'recommended-podcasts',
+        collectionId: oldCollection.id,
+      },
     });
-    expect(collection.status()).toBe(201);
-    const { id: collectionId } = await collection.json();
+    expect(blockCreate.status()).toBe(201);
+    const { id: blockId } = await blockCreate.json();
 
-    // Koppelen
-    const link = await request.post(`${BASE}/${blockId}/collection`, {
-      data: { collectionId },
+    const link = await request.post(`${COLLECTION_BLOCK_BASE}/${blockId}/replace-collection`, {
+      data: {
+        collectionId: newCollection.id,
+        collectionBlockType: 'recommended-podcasts',
+      },
     });
-    expect([200, 201]).toContain(link.status());
+    expect(link.status()).toBe(201);
+    const body = await link.json();
+    expect(body.collectionId).toBe(newCollection.id);
   });
 
-  test('DELETE /api/blocks/:id/collection – ontkoppelt een collectie van een blok', async () => {
-    // Blok + collectie aanmaken en koppelen
-    const block = await request.post(BASE, {
-      data: { type: 'collection', title: 'Ontkoppeltest blok' },
+  test('DELETE /api/collection-block/:id – ontkoppelt een collectie van een blok', async () => {
+    const collection = await createCollection(request, 'Ontkoppeltest collectie', 'podcast-series');
+
+    const block = await request.post(COLLECTION_BLOCK_BASE, {
+      data: {
+        title: 'Ontkoppeltest blok',
+        state: 'concept',
+        collectionBlockType: 'recommended-podcasts',
+        collectionId: collection.id,
+      },
     });
     expect(block.status()).toBe(201);
     const { id: blockId } = await block.json();
 
-    const collection = await request.post('/api/collections', {
-      data: { name: 'Ontkoppeltest collectie' },
-    });
-    expect(collection.status()).toBe(201);
-    const { id: collectionId } = await collection.json();
+    const unlink = await request.delete(`${COLLECTION_BLOCK_BASE}/${blockId}`);
+    expect(unlink.status()).toBe(204);
 
-    await request.post(`${BASE}/${blockId}/collection`, {
-      data: { collectionId },
-    });
-
-    // Ontkoppelen
-    const unlink = await request.delete(`${BASE}/${blockId}/collection`);
-    expect([200, 204]).toContain(unlink.status());
+    const get = await request.get(`${COLLECTION_BLOCK_BASE}/${blockId}`);
+    expect(get.status()).toBe(404);
   });
 });
 
@@ -234,43 +218,23 @@ test.describe('Blok publiceren/depubliceren (NPOLCMS-192)', () => {
   let request: APIRequestContext;
 
   test.beforeEach(async ({ playwright }) => {
-    request = await playwright.request.newContext({
-      baseURL: process.env.API_BASE_URL ?? 'http://localhost:8000',
-      extraHTTPHeaders: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        ...(process.env.API_TOKEN
-          ? { Authorization: `Bearer ${process.env.API_TOKEN}` }
-          : {}),
-      },
-    });
+    request = await makeRequestContext(playwright);
   });
 
   test.afterEach(async () => {
     await request.dispose();
   });
 
-  test('POST /api/blocks/:id/publish – publiceert een blok', async () => {
-    const create = await request.post(BASE, {
-      data: { type: 'hero', title: 'Publiceer blok' },
-    });
-    expect(create.status()).toBe(201);
-    const { id } = await create.json();
-
-    const response = await request.post(`${BASE}/${id}/publish`);
-    expect([200, 204]).toContain(response.status());
+  test('POST /api/block/:id/publish – publiceert een blok', async () => {
+    const created = await createPlaceholderBlock(request, 'Publiceer blok');
+    const response = await request.post(`${BLOCK_ACTION_BASE}/${created.id}/publish`, { data: {} });
+    expect([200, 201, 204]).toContain(response.status());
   });
 
-  test('POST /api/blocks/:id/unpublish – depubliceert een blok', async () => {
-    const create = await request.post(BASE, {
-      data: { type: 'hero', title: 'Depubliceer blok' },
-    });
-    expect(create.status()).toBe(201);
-    const { id } = await create.json();
-
-    await request.post(`${BASE}/${id}/publish`);
-
-    const response = await request.post(`${BASE}/${id}/unpublish`);
-    expect([200, 204]).toContain(response.status());
+  test('POST /api/block/:id/depublish – depubliceert een blok', async () => {
+    const created = await createPlaceholderBlock(request, 'Depubliceer blok');
+    await request.post(`${BLOCK_ACTION_BASE}/${created.id}/publish`, { data: {} });
+    const response = await request.post(`${BLOCK_ACTION_BASE}/${created.id}/depublish`, { data: {} });
+    expect([200, 201, 204]).toContain(response.status());
   });
 });

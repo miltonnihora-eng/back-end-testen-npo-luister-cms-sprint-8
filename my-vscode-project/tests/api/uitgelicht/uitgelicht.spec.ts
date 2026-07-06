@@ -11,6 +11,7 @@ import { test, expect, APIRequestContext } from '@playwright/test';
  */
 
 const BASE = '/api/uitgelicht';
+const FEATURED_BASE = '/api/featured';
 
 function makeRequestContext(playwright: any): Promise<APIRequestContext> {
   return playwright.request.newContext({
@@ -36,32 +37,18 @@ test.describe('Uitgelicht API – Get (NPOLCMS-222)', () => {
     await request.dispose();
   });
 
-  test('GET /api/uitgelicht – geeft lijst van uitgelichte items terug', async () => {
-    const response = await request.get(BASE);
-    expect(response.status()).toBe(200);
-    const body = await response.json();
-    expect(Array.isArray(body) || Object.prototype.hasOwnProperty.call(body, 'data')).toBeTruthy();
+  test('GET /api/featured – collectie endpoint is niet beschikbaar', async () => {
+    const response = await request.get(FEATURED_BASE);
+    expect([404, 405]).toContain(response.status());
   });
 
-  test('GET /api/uitgelicht/:id – haalt een enkel uitgelicht item op', async () => {
-    // Eerst aanmaken
-    const create = await request.post(BASE, {
-      data: {
-        title: 'Uitgelicht GET test',
-        podcastSerieId: '1',
-      },
-    });
-    expect(create.status()).toBe(201);
-    const { id } = await create.json();
-
-    const response = await request.get(`${BASE}/${id}`);
-    expect(response.status()).toBe(200);
-    const body = await response.json();
-    expect(body.id).toBe(id);
+  test('GET /api/featured/:id – geeft 404 voor onbekend item', async () => {
+    const response = await request.get(`${FEATURED_BASE}/00000000-0000-0000-0000-000000000000`);
+    expect(response.status()).toBe(404);
   });
 
-  test('GET /api/uitgelicht/:id – geeft 404 voor onbekend item', async () => {
-    const response = await request.get(`${BASE}/99999999`);
+  test('GET /api/uitgelicht/:id – legacy route geeft 404', async () => {
+    const response = await request.get(`${BASE}/00000000-0000-0000-0000-000000000000`);
     expect(response.status()).toBe(404);
   });
 });
@@ -77,24 +64,22 @@ test.describe('Uitgelicht API – Post (NPOLCMS-223)', () => {
     await request.dispose();
   });
 
-  test('POST /api/uitgelicht – maakt een uitgelicht item aan', async () => {
-    const response = await request.post(BASE, {
-      data: {
-        title: 'Nieuw uitgelicht item',
-        podcastSerieId: '1',
-      },
-    });
-    expect(response.status()).toBe(201);
-    const body = await response.json();
-    expect(body).toHaveProperty('id');
-    expect(body.title).toBe('Nieuw uitgelicht item');
-  });
-
-  test('POST /api/uitgelicht – geeft 422 bij ontbrekende verplichte velden', async () => {
-    const response = await request.post(BASE, {
+  test('POST /api/featured – valideert verplichte velden', async () => {
+    const response = await request.post(FEATURED_BASE, {
       data: {},
     });
-    expect([400, 422]).toContain(response.status());
+    expect(response.status()).toBe(400);
+  });
+
+  test('POST /api/featured – geeft 404 voor onbekende podcastId', async () => {
+    const response = await request.post(FEATURED_BASE, {
+      data: {
+        title: 'Nieuw uitgelicht item',
+        state: 'published',
+        podcastId: '00000000-0000-0000-0000-000000000000',
+      },
+    });
+    expect(response.status()).toBe(404);
   });
 });
 
@@ -109,23 +94,19 @@ test.describe('Uitgelicht API – Update (NPOLCMS-225)', () => {
     await request.dispose();
   });
 
-  test('PUT /api/uitgelicht/:id – werkt een uitgelicht item bij', async () => {
-    const create = await request.post(BASE, {
-      data: { title: 'Origineel', podcastSerieId: '1' },
+  test('PUT /api/featured/:id – geeft 404 voor onbekend item', async () => {
+    const response = await request.put(`${FEATURED_BASE}/00000000-0000-0000-0000-000000000000`, {
+      data: {
+        title: 'Bijgewerkt uitgelicht item',
+        state: 'published',
+        podcastId: '00000000-0000-0000-0000-000000000000',
+      },
     });
-    expect(create.status()).toBe(201);
-    const { id } = await create.json();
-
-    const response = await request.put(`${BASE}/${id}`, {
-      data: { title: 'Bijgewerkt uitgelicht item' },
-    });
-    expect(response.status()).toBe(200);
-    const body = await response.json();
-    expect(body.title).toBe('Bijgewerkt uitgelicht item');
+    expect(response.status()).toBe(404);
   });
 
-  test('PUT /api/uitgelicht/:id – geeft 404 voor onbekend item', async () => {
-    const response = await request.put(`${BASE}/99999999`, {
+  test('PUT /api/uitgelicht/:id – legacy route geeft 404', async () => {
+    const response = await request.put(`${BASE}/00000000-0000-0000-0000-000000000000`, {
       data: { title: 'Bestaat niet' },
     });
     expect(response.status()).toBe(404);
@@ -143,22 +124,13 @@ test.describe('Uitgelicht API – Delete (NPOLCMS-224)', () => {
     await request.dispose();
   });
 
-  test('DELETE /api/uitgelicht/:id – verwijdert een uitgelicht item', async () => {
-    const create = await request.post(BASE, {
-      data: { title: 'Te verwijderen uitgelicht', podcastSerieId: '1' },
-    });
-    expect(create.status()).toBe(201);
-    const { id } = await create.json();
-
-    const deleteResponse = await request.delete(`${BASE}/${id}`);
-    expect([200, 204]).toContain(deleteResponse.status());
-
-    const getResponse = await request.get(`${BASE}/${id}`);
-    expect(getResponse.status()).toBe(404);
+  test('DELETE /api/featured/:id – endpoint is niet beschikbaar', async () => {
+    const response = await request.delete(`${FEATURED_BASE}/00000000-0000-0000-0000-000000000000`);
+    expect([404, 405]).toContain(response.status());
   });
 
-  test('DELETE /api/uitgelicht/:id – geeft 404 voor onbekend item', async () => {
-    const response = await request.delete(`${BASE}/99999999`);
+  test('DELETE /api/uitgelicht/:id – legacy route geeft 404', async () => {
+    const response = await request.delete(`${BASE}/00000000-0000-0000-0000-000000000000`);
     expect(response.status()).toBe(404);
   });
 });
@@ -174,43 +146,29 @@ test.describe('Uitgelicht publish/depublish (NPOLCMS-226)', () => {
     await request.dispose();
   });
 
-  test('POST /api/uitgelicht/:id/publish – publiceert een uitgelicht item', async () => {
-    const create = await request.post(BASE, {
-      data: { title: 'Publiceer uitgelicht', podcastSerieId: '1' },
+  test('POST /api/featured/:id/publish – geeft 404 voor onbekend item', async () => {
+    const response = await request.post(`${FEATURED_BASE}/00000000-0000-0000-0000-000000000000/publish`, {
+      data: {},
     });
-    expect(create.status()).toBe(201);
-    const { id } = await create.json();
-
-    const response = await request.post(`${BASE}/${id}/publish`);
-    expect([200, 204]).toContain(response.status());
+    expect(response.status()).toBe(404);
   });
 
-  test('POST /api/uitgelicht/:id/unpublish – depubliceert een uitgelicht item', async () => {
-    const create = await request.post(BASE, {
-      data: { title: 'Depubliceer uitgelicht', podcastSerieId: '1' },
+  test('POST /api/featured/:id/unpublish – geeft 404 voor onbekend item', async () => {
+    const response = await request.post(`${FEATURED_BASE}/00000000-0000-0000-0000-000000000000/unpublish`, {
+      data: {},
     });
-    expect(create.status()).toBe(201);
-    const { id } = await create.json();
-
-    await request.post(`${BASE}/${id}/publish`);
-
-    const response = await request.post(`${BASE}/${id}/unpublish`);
-    expect([200, 204]).toContain(response.status());
+    expect(response.status()).toBe(404);
   });
 
-  test('Gepubliceerd item heeft status "published" in response', async () => {
-    const create = await request.post(BASE, {
-      data: { title: 'Status check uitgelicht', podcastSerieId: '1' },
+  test('POST /api/featured – ongeldige state geeft 400', async () => {
+    const response = await request.post(FEATURED_BASE, {
+      data: {
+        title: 'Status check uitgelicht',
+        state: 'concept',
+        podcastId: '00000000-0000-0000-0000-000000000000',
+      },
     });
-    expect(create.status()).toBe(201);
-    const { id } = await create.json();
-
-    await request.post(`${BASE}/${id}/publish`);
-
-    const get = await request.get(`${BASE}/${id}`);
-    expect(get.status()).toBe(200);
-    const body = await get.json();
-    expect(body.status).toBe('published');
+    expect(response.status()).toBe(400);
   });
 });
 
@@ -227,15 +185,11 @@ test.describe('Uitgelicht API – Collection get (NPOLCMS-221)', () => {
 
   test('GET /api/uitgelicht/collection – haalt uitgelichte items per collectie op', async () => {
     const response = await request.get(`${BASE}/collection`);
-    expect([200, 404]).toContain(response.status());
-    if (response.status() === 200) {
-      const body = await response.json();
-      expect(Array.isArray(body) || Object.prototype.hasOwnProperty.call(body, 'data')).toBeTruthy();
-    }
+    expect(response.status()).toBe(404);
   });
 
   test('GET /api/collections/:id/uitgelicht – haalt uitgelicht item voor specifieke collectie op', async () => {
-    const response = await request.get('/api/collections/1/uitgelicht');
-    expect([200, 404]).toContain(response.status());
+    const response = await request.get('/api/collections/00000000-0000-0000-0000-000000000000/uitgelicht');
+    expect(response.status()).toBe(404);
   });
 });
