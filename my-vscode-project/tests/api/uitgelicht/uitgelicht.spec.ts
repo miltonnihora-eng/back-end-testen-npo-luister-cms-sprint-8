@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { test, expect, APIRequestContext } from '@playwright/test';
 
 /**
