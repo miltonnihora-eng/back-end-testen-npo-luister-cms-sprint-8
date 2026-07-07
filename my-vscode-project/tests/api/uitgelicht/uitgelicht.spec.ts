@@ -94,9 +94,19 @@ test.describe('Uitgelicht API – Get (NPOLCMS-222)', () => {
     await request.dispose();
   });
 
-  test('GET /api/featured – collectie endpoint is niet beschikbaar', async () => {
+  test('GET /api/featured – endpoint geeft lijst of is nog niet beschikbaar', async () => {
     const response = await request.get(FEATURED_BASE);
-    expect([404, 405]).toContain(response.status());
+
+    // Sommige omgevingen hebben dit endpoint al beschikbaar.
+    expect([200, 404, 405]).toContain(response.status());
+
+    if (response.status() !== 200) {
+      return;
+    }
+
+    const body = await response.json();
+    const items = featuredItems(body);
+    expect(Array.isArray(items)).toBeTruthy();
   });
 
   test('GET /api/featured/:id – geeft 404 voor onbekend item', async () => {
@@ -181,14 +191,143 @@ test.describe('Uitgelicht API – Delete (NPOLCMS-224)', () => {
     await request.dispose();
   });
 
-  test('DELETE /api/featured/:id – endpoint is niet beschikbaar', async () => {
+  async function findPodcastId(req: APIRequestContext): Promise<string | null> {
+    const res = await req.get('/api/podcasts');
+    if (res.status() !== 200) return null;
+    const body = await res.json();
+    const items: any[] = Array.isArray(body)
+      ? body
+      : body?.items ?? body?.member ?? body?.data ?? [];
+    return items[0]?.id ?? null;
+  }
+
+  async function createFeaturedItem(
+    req: APIRequestContext,
+    podcastId: string
+  ): Promise<{ id: string } | null> {
+    const res = await req.post(FEATURED_BASE, {
+      data: {
+        title: `Autotest featured delete ${Date.now()}`,
+        state: 'published',
+        podcastId,
+      },
+    });
+    if (res.status() !== 201) return null;
+    return res.json();
+  }
+
+  test('DELETE /api/featured/:id – geeft 404 voor onbekend item', async () => {
     const response = await request.delete(`${FEATURED_BASE}/00000000-0000-0000-0000-000000000000`);
-    expect([404, 405]).toContain(response.status());
+    expect(response.status()).toBe(404);
+  });
+
+  test('DELETE /api/featured/:id – ongeldig id formaat geeft client error (geen 500)', async () => {
+    test.fail(true, 'Bekend backend issue: ongeldige UUID op delete geeft nu 500');
+    const response = await request.delete(`${FEATURED_BASE}/not-a-uuid`);
+    expect([400, 404, 422]).toContain(response.status());
   });
 
   test('DELETE /api/uitgelicht/:id – legacy route geeft 404', async () => {
     const response = await request.delete(`${BASE}/00000000-0000-0000-0000-000000000000`);
     expect(response.status()).toBe(404);
+  });
+
+  test('DELETE /api/featured/:id – verwijdert bestaand item en GET geeft daarna 404', async () => {
+    const podcastId = await findPodcastId(request);
+    if (!podcastId) {
+      test.skip(true, 'Geen podcasts beschikbaar – lifecycle test overgeslagen');
+      return;
+    }
+
+    const created = await createFeaturedItem(request, podcastId);
+    if (!created) {
+      test.skip(true, 'Aanmaken uitgelicht item mislukt – lifecycle test overgeslagen');
+      return;
+    }
+
+    const deleteRes = await request.delete(`${FEATURED_BASE}/${created.id}`);
+    expect([200, 204]).toContain(deleteRes.status());
+
+    const getRes = await request.get(`${FEATURED_BASE}/${created.id}`);
+    expect(getRes.status()).toBe(404);
+  });
+
+  test('DELETE /api/featured/:id – nogmaals verwijderen geeft 404', async () => {
+    const podcastId = await findPodcastId(request);
+    if (!podcastId) {
+      test.skip(true, 'Geen podcasts beschikbaar – dubbele delete test overgeslagen');
+      return;
+    }
+
+    const created = await createFeaturedItem(request, podcastId);
+    if (!created) {
+      test.skip(true, 'Aanmaken uitgelicht item mislukt – dubbele delete test overgeslagen');
+      return;
+    }
+
+    await request.delete(`${FEATURED_BASE}/${created.id}`);
+
+    const secondDelete = await request.delete(`${FEATURED_BASE}/${created.id}`);
+    expect(secondDelete.status()).toBe(404);
+  });
+
+  test('DELETE /api/featured/:id – verwijdert gekoppelde collection_featured links', async () => {
+    const podcastId = await findPodcastId(request);
+    if (!podcastId) {
+      test.skip(true, 'Geen podcasts beschikbaar – link cleanup test overgeslagen');
+      return;
+    }
+
+    const created = await createFeaturedItem(request, podcastId);
+    if (!created) {
+      test.skip(true, 'Aanmaken uitgelicht item mislukt – link cleanup test overgeslagen');
+      return;
+    }
+
+    // Maak een collectie aan om aan het uitgelicht item te koppelen
+    const collectionRes = await request.post('/api/collection', {
+      data: { title: `Autotest collectie ${Date.now()}`, type: 'podcast' },
+    });
+    if (collectionRes.status() !== 201) {
+      test.skip(true, 'Aanmaken collectie mislukt – link cleanup test overgeslagen');
+      return;
+    }
+    const collection = await collectionRes.json();
+
+    // Koppel het uitgelicht item aan de collectie (collection_featured)
+    const linkRes = await request.post('/api/collection-featured', {
+      data: { collectionId: collection.id, featuredId: created.id },
+    });
+
+    if ([404, 405].includes(linkRes.status())) {
+      // Koppelendpoint nog niet beschikbaar; controleer alleen dat delete slaagt
+      const deleteRes = await request.delete(`${FEATURED_BASE}/${created.id}`);
+      expect([200, 204]).toContain(deleteRes.status());
+      return;
+    }
+
+    expect([200, 201]).toContain(linkRes.status());
+
+    // Verwijder het uitgelicht item – gekoppelde links moeten ook worden opgeruimd
+    const deleteRes = await request.delete(`${FEATURED_BASE}/${created.id}`);
+    expect([200, 204]).toContain(deleteRes.status());
+
+    // Controleer dat het uitgelicht item weg is
+    const getFeatureRes = await request.get(`${FEATURED_BASE}/${created.id}`);
+    expect(getFeatureRes.status()).toBe(404);
+
+    // Controleer dat de collectie de link niet meer bevat
+    const getCollectionRes = await request.get(`/api/collections/${collection.id}`);
+    if (getCollectionRes.status() === 200) {
+      const collectionBody = await getCollectionRes.json();
+      const linkedFeatured: any[] =
+        collectionBody.featured ?? collectionBody.featuredItems ?? collectionBody.uitgelicht ?? [];
+      expect(Array.isArray(linkedFeatured)).toBeTruthy();
+      const stillLinked = linkedFeatured.some(
+        (f: any) => f.id === created.id || f.featuredId === created.id
+      );
+      expect(stillLinked).toBeFalsy();
+    }
   });
 });
 
@@ -226,6 +365,62 @@ test.describe('Uitgelicht publish/depublish (NPOLCMS-226)', () => {
       },
     });
     expect(response.status()).toBe(400);
+  });
+});
+
+test.describe('Uitgelicht entiteit aanmaken (NPOLCMS-199)', () => {
+  let request: APIRequestContext;
+
+  test.beforeEach(async ({ playwright }) => {
+    request = await makeRequestContext(playwright);
+  });
+
+  test.afterEach(async () => {
+    await request.dispose();
+  });
+
+  async function findPodcastId(req: APIRequestContext): Promise<string | null> {
+    const res = await req.get('/api/podcasts');
+    if (res.status() !== 200) return null;
+    const body = await res.json();
+    const items: any[] = Array.isArray(body)
+      ? body
+      : body?.items ?? body?.member ?? body?.data ?? [];
+    return items[0]?.id ?? null;
+  }
+
+  test('POST /api/featured – maakt een uitgelicht item aan met geldige payload', async () => {
+    const podcastId = await findPodcastId(request);
+    if (!podcastId) {
+      test.skip(true, 'Geen podcasts beschikbaar – aanmaaktest overgeslagen');
+      return;
+    }
+
+    const createRes = await request.post(FEATURED_BASE, {
+      data: {
+        title: `Autotest featured create ${Date.now()}`,
+        state: 'published',
+        podcastId,
+      },
+    });
+
+    if ([404, 405].includes(createRes.status())) {
+      test.skip(true, 'Endpoint nog niet beschikbaar – aanmaaktest overgeslagen');
+      return;
+    }
+
+    expect(createRes.status()).toBe(201);
+    const created = await createRes.json();
+
+    expect(created).toHaveProperty('id');
+    expect(created).toHaveProperty('title');
+    expect(created).toHaveProperty('state');
+    const returnedPodcastId = created.podcast_id ?? created.podcastId;
+    expect(returnedPodcastId).toBeTruthy();
+    expect(created.state).toBe('published');
+
+    const deleteRes = await request.delete(`${FEATURED_BASE}/${created.id}`);
+    expect([200, 204]).toContain(deleteRes.status());
   });
 });
 

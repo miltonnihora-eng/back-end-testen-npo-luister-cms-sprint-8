@@ -1,0 +1,10 @@
+export { BasePage } from './base.page';
+export { LoginPage } from './login.page';
+export { CmsShellPage } from './cms-shell.page';
+export { CollectionsPage } from './collections.page';
+export { CollectionDetailPage } from './collection-detail.page';
+export { SpotlightsPage } from './spotlights.page';
+export { FeaturedPage } from './featured.page';
+export { BlocksPage } from './blocks.page';
+export { PagesPage } from './pages.page';
+export { DocumentationPage } from './documentation.page';
