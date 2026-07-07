@@ -1,5 +1,5 @@
-import { test, expect, APIRequestContext } from '@playwright/test';
 /// <reference types="node" />
+import { test, expect, APIRequestContext } from '@playwright/test';
 
 /**
  * NPOLCMS-51  – BACKEND | Blok CRUD-endpoints
@@ -18,14 +18,48 @@ const COLLECTION_BASE = '/api/collection';
 const COLLECTION_BLOCK_BASE = '/api/collection-block';
 const BLOCK_ACTION_BASE = '/api/block';
 
+function resolveApiAccessToken(rawToken: string | undefined): string | undefined {
+  if (!rawToken) {
+    return undefined;
+  }
+
+  const token = rawToken.trim();
+  if (!token) {
+    return undefined;
+  }
+
+  if (token.startsWith('Bearer ')) {
+    return token.slice(7).trim();
+  }
+
+  if (token.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(token) as {
+        access_token?: unknown;
+        token?: { access_token?: unknown };
+      };
+      const nestedToken = parsed.token?.access_token ?? parsed.access_token;
+      if (typeof nestedToken === 'string' && nestedToken.trim()) {
+        return nestedToken.trim();
+      }
+    } catch {
+      return token;
+    }
+  }
+
+  return token;
+}
+
 function makeRequestContext(playwright: any): Promise<APIRequestContext> {
+  const apiToken = resolveApiAccessToken(process.env.API_TOKEN);
+
   return playwright.request.newContext({
     baseURL: process.env.API_BASE_URL ?? 'http://localhost:8000',
     extraHTTPHeaders: {
       Accept: 'application/json',
       'Content-Type': 'application/json',
-      ...(process.env.API_TOKEN
-        ? { Authorization: `Bearer ${process.env.API_TOKEN}` }
+      ...(apiToken
+        ? { Authorization: `Bearer ${apiToken}` }
         : {}),
     },
   });
