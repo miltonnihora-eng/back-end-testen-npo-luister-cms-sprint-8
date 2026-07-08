@@ -6,6 +6,7 @@ import { test, expect, APIRequestContext } from '@playwright/test';
  * NPOLCMS-50  – BACKEND | Pagina blokken endpoint
  * NPOLCMS-85  – BACKEND | Collectie en blok koppeling/ontkoppeling
  * NPOLCMS-192 – BACKEND | Endpoints om een blok te kunnen publiceren/depubliceren
+ * NPOLCMS-212 – BACKEND | TD: Idempotent entity updates
  * NPOLCMS-231 – Placeholder-blok
  * NPOLCMS-232 – Collection-blok
  * NPOLCMS-233 – Info-blok
@@ -17,6 +18,7 @@ const PLACEHOLDER_BASE = '/api/placeholder-block';
 const COLLECTION_BASE = '/api/collection';
 const COLLECTION_BLOCK_BASE = '/api/collection-block';
 const BLOCK_ACTION_BASE = '/api/block';
+const NPOLCMS_212_STRICT = process.env.NPOLCMS_212_STRICT === 'true';
 
 function resolveApiAccessToken(rawToken: string | undefined): string | undefined {
   if (!rawToken) {
@@ -83,6 +85,29 @@ async function createPlaceholderBlock(request: APIRequestContext, title = 'Test 
   });
   expect(response.status()).toBe(201);
   return response.json();
+}
+
+function readModificationDateTime(entity: any): string | null {
+  const candidates = [
+    entity?.modificationDateTime,
+    entity?.modification_datetime,
+    entity?.updatedAt,
+    entity?.updated_at,
+    entity?.modifiedAt,
+    entity?.modified_at,
+  ];
+
+  for (const value of candidates) {
+    if (typeof value === 'string' && value.trim()) {
+      return value;
+    }
+  }
+
+  return null;
+}
+
+async function waitBetweenRequests() {
+  await new Promise((resolve) => setTimeout(resolve, 1200));
 }
 
 test.describe('Blok CRUD-endpoints (NPOLCMS-51)', () => {
@@ -169,6 +194,38 @@ test.describe('Blok CRUD-endpoints (NPOLCMS-51)', () => {
 
     const getResponse = await request.get(`${PLACEHOLDER_BASE}/${created.id}`);
     expect(getResponse.status()).toBe(404);
+  });
+
+  test('PUT /api/placeholder-block/:id – identieke update 2x wijzigt modificationDateTime niet (NPOLCMS-212)', async () => {
+    const created = await createPlaceholderBlock(request, `Idempotent PUT blok ${Date.now()}`);
+
+    const payload = {
+      title: created.title,
+      state: created.state,
+      placeholderType: created.placeholderType,
+    };
+
+    const firstPut = await request.put(`${PLACEHOLDER_BASE}/${created.id}`, { data: payload });
+    expect(firstPut.status()).toBe(200);
+
+    const afterFirstPutGet = await request.get(`${PLACEHOLDER_BASE}/${created.id}`);
+    expect(afterFirstPutGet.status()).toBe(200);
+    const afterFirstPut = await afterFirstPutGet.json();
+    const firstModificationDateTime = readModificationDateTime(afterFirstPut);
+    expect(firstModificationDateTime).toBeTruthy();
+
+    await waitBetweenRequests();
+
+    const secondPut = await request.put(`${PLACEHOLDER_BASE}/${created.id}`, { data: payload });
+    expect(secondPut.status()).toBe(200);
+
+    const afterSecondPutGet = await request.get(`${PLACEHOLDER_BASE}/${created.id}`);
+    expect(afterSecondPutGet.status()).toBe(200);
+    const afterSecondPut = await afterSecondPutGet.json();
+    const secondModificationDateTime = readModificationDateTime(afterSecondPut);
+    expect(secondModificationDateTime).toBeTruthy();
+
+    expect(secondModificationDateTime).toBe(firstModificationDateTime);
   });
 });
 
@@ -270,5 +327,68 @@ test.describe('Blok publiceren/depubliceren (NPOLCMS-192)', () => {
     await request.post(`${BLOCK_ACTION_BASE}/${created.id}/publish`, { data: {} });
     const response = await request.post(`${BLOCK_ACTION_BASE}/${created.id}/depublish`, { data: {} });
     expect([200, 201, 204]).toContain(response.status());
+  });
+
+  test('POST /api/block/:id/publish – 2x publish wijzigt modificationDateTime niet op 2e call (NPOLCMS-212)', async () => {
+    test.fail(
+      !NPOLCMS_212_STRICT,
+      'Bekend backend issue NPOLCMS-212: tweede publish wijzigt modificationDateTime nog. Zet NPOLCMS_212_STRICT=true zodra backend is gefixt.'
+    );
+    const created = await createPlaceholderBlock(request, `Idempotent publish blok ${Date.now()}`);
+
+    const firstPublish = await request.post(`${BLOCK_ACTION_BASE}/${created.id}/publish`, { data: {} });
+    expect([200, 201, 204]).toContain(firstPublish.status());
+
+    const afterFirstPublishGet = await request.get(`${PLACEHOLDER_BASE}/${created.id}`);
+    expect(afterFirstPublishGet.status()).toBe(200);
+    const afterFirstPublish = await afterFirstPublishGet.json();
+    const firstModificationDateTime = readModificationDateTime(afterFirstPublish);
+    expect(firstModificationDateTime).toBeTruthy();
+
+    await waitBetweenRequests();
+
+    const secondPublish = await request.post(`${BLOCK_ACTION_BASE}/${created.id}/publish`, { data: {} });
+    expect([200, 201, 204]).toContain(secondPublish.status());
+
+    const afterSecondPublishGet = await request.get(`${PLACEHOLDER_BASE}/${created.id}`);
+    expect(afterSecondPublishGet.status()).toBe(200);
+    const afterSecondPublish = await afterSecondPublishGet.json();
+    const secondModificationDateTime = readModificationDateTime(afterSecondPublish);
+    expect(secondModificationDateTime).toBeTruthy();
+
+    expect(secondModificationDateTime).toBe(firstModificationDateTime);
+  });
+
+  test('POST /api/block/:id/depublish – 2x depublish wijzigt modificationDateTime niet op 2e call (NPOLCMS-212)', async () => {
+    test.fail(
+      !NPOLCMS_212_STRICT,
+      'Bekend backend issue NPOLCMS-212: tweede depublish wijzigt modificationDateTime nog. Zet NPOLCMS_212_STRICT=true zodra backend is gefixt.'
+    );
+    const created = await createPlaceholderBlock(request, `Idempotent depublish blok ${Date.now()}`);
+
+    const firstPublish = await request.post(`${BLOCK_ACTION_BASE}/${created.id}/publish`, { data: {} });
+    expect([200, 201, 204]).toContain(firstPublish.status());
+
+    const firstDepublish = await request.post(`${BLOCK_ACTION_BASE}/${created.id}/depublish`, { data: {} });
+    expect([200, 201, 204]).toContain(firstDepublish.status());
+
+    const afterFirstDepublishGet = await request.get(`${PLACEHOLDER_BASE}/${created.id}`);
+    expect(afterFirstDepublishGet.status()).toBe(200);
+    const afterFirstDepublish = await afterFirstDepublishGet.json();
+    const firstModificationDateTime = readModificationDateTime(afterFirstDepublish);
+    expect(firstModificationDateTime).toBeTruthy();
+
+    await waitBetweenRequests();
+
+    const secondDepublish = await request.post(`${BLOCK_ACTION_BASE}/${created.id}/depublish`, { data: {} });
+    expect([200, 201, 204]).toContain(secondDepublish.status());
+
+    const afterSecondDepublishGet = await request.get(`${PLACEHOLDER_BASE}/${created.id}`);
+    expect(afterSecondDepublishGet.status()).toBe(200);
+    const afterSecondDepublish = await afterSecondDepublishGet.json();
+    const secondModificationDateTime = readModificationDateTime(afterSecondDepublish);
+    expect(secondModificationDateTime).toBeTruthy();
+
+    expect(secondModificationDateTime).toBe(firstModificationDateTime);
   });
 });

@@ -9,10 +9,15 @@ import { test, expect, APIRequestContext } from '@playwright/test';
  * NPOLCMS-226 – Uitgelicht publish/depublish endpoint
  * NPOLCMS-221 – Uitgelicht Api collection get
  * NPOLCMS-199 – Uitgelicht entiteit aanmaken
+ * NPOLCMS-212 – BACKEND | TD: Idempotent entity updates
  */
 
 const BASE = '/api/uitgelicht';
 const FEATURED_BASE = '/api/featured';
+const NPOLCMS_212_STRICT = process.env.NPOLCMS_212_STRICT === 'true';
+const NPOLCMS_212_NOOP_STATUSES = NPOLCMS_212_STRICT
+  ? [200, 201, 204]
+  : [200, 201, 204, 400, 409, 422];
 
 function resolveApiAccessToken(rawToken: string | undefined): string | undefined {
   if (!rawToken) {
@@ -82,6 +87,59 @@ function isIsoDateOrNull(value: unknown) {
     return false;
   }
   return !Number.isNaN(Date.parse(value));
+}
+
+function readModificationDateTime(entity: any): string | null {
+  const candidates = [
+    entity?.modificationDateTime,
+    entity?.modification_datetime,
+    entity?.updatedAt,
+    entity?.updated_at,
+    entity?.modifiedAt,
+    entity?.modified_at,
+  ];
+
+  for (const value of candidates) {
+    if (typeof value === 'string' && value.trim()) {
+      return value;
+    }
+  }
+
+  return null;
+}
+
+async function waitBetweenRequests() {
+  await new Promise((resolve) => setTimeout(resolve, 1200));
+}
+
+async function findFirstPodcastId(req: APIRequestContext): Promise<string | null> {
+  const res = await req.get('/api/podcasts');
+  if (res.status() !== 200) return null;
+  const body = await res.json();
+  const items: any[] = Array.isArray(body)
+    ? body
+    : body?.items ?? body?.member ?? body?.data ?? [];
+  return items[0]?.id ?? null;
+}
+
+async function createPublishedFeaturedItem(
+  req: APIRequestContext,
+  podcastId: string,
+  titlePrefix = 'Autotest idempotent featured'
+): Promise<{ id: string } | null> {
+  const res = await req.post(FEATURED_BASE, {
+    data: {
+      title: `${titlePrefix} ${Date.now()}`,
+      state: 'published',
+      podcastId,
+    },
+  });
+
+  if (res.status() !== 201) {
+    return null;
+  }
+
+  return res.json();
 }
 
 test.describe('Uitgelicht API – Get (NPOLCMS-222)', () => {
@@ -178,6 +236,47 @@ test.describe('Uitgelicht API – Update (NPOLCMS-225)', () => {
       data: { title: 'Bestaat niet' },
     });
     expect(response.status()).toBe(404);
+  });
+
+  test('PUT /api/featured/:id – identieke update 2x wijzigt modificationDateTime niet (NPOLCMS-212)', async () => {
+    const podcastId = await findFirstPodcastId(request);
+    if (!podcastId) {
+      test.skip(true, 'Geen podcasts beschikbaar – idempotente PUT test overgeslagen');
+      return;
+    }
+
+    const created = await createPublishedFeaturedItem(request, podcastId, 'Idempotent PUT featured');
+    if (!created) {
+      test.skip(true, 'Aanmaken uitgelicht item mislukt – idempotente PUT test overgeslagen');
+      return;
+    }
+
+    const payload = {
+      title: `Idempotent PUT featured ${Date.now()}`,
+      state: 'published',
+      podcastId,
+    };
+
+    const firstPut = await request.put(`${FEATURED_BASE}/${created.id}`, { data: payload });
+    if ([404, 405].includes(firstPut.status())) {
+      test.skip(true, 'PUT /api/featured/:id endpoint nog niet beschikbaar – test overgeslagen');
+      return;
+    }
+
+    expect(firstPut.status()).toBe(200);
+    const firstPutBody = await firstPut.json();
+    const firstModificationDateTime = readModificationDateTime(firstPutBody);
+    expect(firstModificationDateTime).toBeTruthy();
+
+    await waitBetweenRequests();
+
+    const secondPut = await request.put(`${FEATURED_BASE}/${created.id}`, { data: payload });
+    expect(secondPut.status()).toBe(200);
+    const secondPutBody = await secondPut.json();
+    const secondModificationDateTime = readModificationDateTime(secondPutBody);
+    expect(secondModificationDateTime).toBeTruthy();
+
+    expect(secondModificationDateTime).toBe(firstModificationDateTime);
   });
 });
 
@@ -366,6 +465,96 @@ test.describe('Uitgelicht publish/depublish (NPOLCMS-226)', () => {
       },
     });
     expect(response.status()).toBe(400);
+  });
+
+  test('POST /api/featured/:id/publish – 2x publish wijzigt modificationDateTime niet op 2e call (NPOLCMS-212)', async () => {
+    const podcastId = await findFirstPodcastId(request);
+    if (!podcastId) {
+      test.skip(true, 'Geen podcasts beschikbaar – idempotente publish test overgeslagen');
+      return;
+    }
+
+    const created = await createPublishedFeaturedItem(request, podcastId, 'Idempotent publish featured');
+    if (!created) {
+      test.skip(true, 'Aanmaken uitgelicht item mislukt – idempotente publish test overgeslagen');
+      return;
+    }
+
+    // Zorg voor een voorspelbare startstatus: eerst naar unpublish, daarna publish 2x.
+    const prepareUnpublish = await request.post(`${FEATURED_BASE}/${created.id}/unpublish`, { data: {} });
+    if ([404, 405].includes(prepareUnpublish.status())) {
+      test.skip(true, 'Unpublish endpoint nog niet beschikbaar – test overgeslagen');
+      return;
+    }
+    expect([200, 201, 204]).toContain(prepareUnpublish.status());
+
+    const firstPublish = await request.post(`${FEATURED_BASE}/${created.id}/publish`, { data: {} });
+    if ([404, 405].includes(firstPublish.status())) {
+      test.skip(true, 'Publish endpoint nog niet beschikbaar – test overgeslagen');
+      return;
+    }
+
+    expect([200, 201, 204]).toContain(firstPublish.status());
+
+    const getAfterFirstPublish = await request.get(`${FEATURED_BASE}/${created.id}`);
+    expect(getAfterFirstPublish.status()).toBe(200);
+    const afterFirstPublishBody = await getAfterFirstPublish.json();
+    const firstModificationDateTime = readModificationDateTime(afterFirstPublishBody);
+    expect(firstModificationDateTime).toBeTruthy();
+
+    await waitBetweenRequests();
+
+    const secondPublish = await request.post(`${FEATURED_BASE}/${created.id}/publish`, { data: {} });
+    expect(NPOLCMS_212_NOOP_STATUSES).toContain(secondPublish.status());
+
+    const getAfterSecondPublish = await request.get(`${FEATURED_BASE}/${created.id}`);
+    expect(getAfterSecondPublish.status()).toBe(200);
+    const afterSecondPublishBody = await getAfterSecondPublish.json();
+    const secondModificationDateTime = readModificationDateTime(afterSecondPublishBody);
+    expect(secondModificationDateTime).toBeTruthy();
+
+    expect(secondModificationDateTime).toBe(firstModificationDateTime);
+  });
+
+  test('POST /api/featured/:id/unpublish – 2x unpublish wijzigt modificationDateTime niet op 2e call (NPOLCMS-212)', async () => {
+    const podcastId = await findFirstPodcastId(request);
+    if (!podcastId) {
+      test.skip(true, 'Geen podcasts beschikbaar – idempotente unpublish test overgeslagen');
+      return;
+    }
+
+    const created = await createPublishedFeaturedItem(request, podcastId, 'Idempotent unpublish featured');
+    if (!created) {
+      test.skip(true, 'Aanmaken uitgelicht item mislukt – idempotente unpublish test overgeslagen');
+      return;
+    }
+
+    const firstUnpublish = await request.post(`${FEATURED_BASE}/${created.id}/unpublish`, { data: {} });
+    if ([404, 405].includes(firstUnpublish.status())) {
+      test.skip(true, 'Unpublish endpoint nog niet beschikbaar – test overgeslagen');
+      return;
+    }
+
+    expect([200, 201, 204]).toContain(firstUnpublish.status());
+
+    const getAfterFirstUnpublish = await request.get(`${FEATURED_BASE}/${created.id}`);
+    expect(getAfterFirstUnpublish.status()).toBe(200);
+    const afterFirstUnpublishBody = await getAfterFirstUnpublish.json();
+    const firstModificationDateTime = readModificationDateTime(afterFirstUnpublishBody);
+    expect(firstModificationDateTime).toBeTruthy();
+
+    await waitBetweenRequests();
+
+    const secondUnpublish = await request.post(`${FEATURED_BASE}/${created.id}/unpublish`, { data: {} });
+    expect(NPOLCMS_212_NOOP_STATUSES).toContain(secondUnpublish.status());
+
+    const getAfterSecondUnpublish = await request.get(`${FEATURED_BASE}/${created.id}`);
+    expect(getAfterSecondUnpublish.status()).toBe(200);
+    const afterSecondUnpublishBody = await getAfterSecondUnpublish.json();
+    const secondModificationDateTime = readModificationDateTime(afterSecondUnpublishBody);
+    expect(secondModificationDateTime).toBeTruthy();
+
+    expect(secondModificationDateTime).toBe(firstModificationDateTime);
   });
 });
 
