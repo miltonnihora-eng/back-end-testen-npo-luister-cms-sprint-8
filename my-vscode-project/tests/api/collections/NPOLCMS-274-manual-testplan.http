@@ -1,0 +1,113 @@
+### NPOLCMS-274 Manual API Test Plan
+### Execute in VS Code REST Client / IntelliJ HTTP Client
+
+### CONFIGURATION
+@baseUrl = https://tst.luister-cms.api.npox.nl
+@curatorToken = {{$dotenv API_TOKEN}}
+@collectionId = 00000000-0000-0000-0000-000000000000
+
+### Optional no-role user token (if available in env)
+@noRoleToken = {{$dotenv API_TOKEN_NO_ROLE}}
+
+### ===================================================================
+### TESTCASE 1A: Authorization without token (Expected: 401 or 403)
+### ===================================================================
+GET {{baseUrl}}/api/podcast_episode_collection_items
+Accept: application/json
+
+### ===================================================================
+### TESTCASE 1B: Authorization with non-curator token (Expected: 403)
+### ===================================================================
+GET {{baseUrl}}/api/podcast_episode_collection_items
+Authorization: Bearer {{noRoleToken}}
+Accept: application/json
+
+### ===================================================================
+### TESTCASE 2: Data shape + isolation check (Podcast Episodes)
+### Expected: episode-only records with episode-specific fields
+### ===================================================================
+GET {{baseUrl}}/api/podcast_episode_collection_items?collectionId={{collectionId}}
+Authorization: Bearer {{curatorToken}}
+Accept: application/json
+
+### ===================================================================
+### TESTCASE 3A: Pagination default (Expected: max 30 items)
+### ===================================================================
+GET {{baseUrl}}/api/mixed_collection_items
+Authorization: Bearer {{curatorToken}}
+Accept: application/json
+
+### ===================================================================
+### TESTCASE 3B: Pagination custom (Expected: max 10 items)
+### ===================================================================
+GET {{baseUrl}}/api/mixed_collection_items?itemsPerPage=10
+Authorization: Bearer {{curatorToken}}
+Accept: application/json
+
+### ===================================================================
+### TESTCASE 3C: Pagination cap on generic endpoint (Expected: max 150)
+### ===================================================================
+GET {{baseUrl}}/api/collection_items?itemsPerPage=500
+Authorization: Bearer {{curatorToken}}
+Accept: application/json
+
+### ===================================================================
+### TESTCASE 4: Combined filter + sort chain
+### ===================================================================
+GET {{baseUrl}}/api/podcast_collection_items?collectionId={{collectionId}}&search[title]=Test&sort[position]=asc&publicationBegin[gte]=2026-01-01T00:00:00Z
+Authorization: Bearer {{curatorToken}}
+Accept: application/json
+
+### ===================================================================
+### JIRA ACCEPTANCE CHECKLIST (fill after execution)
+### ===================================================================
+
+### AC-1 All 4 new endpoints exist and are routable
+### [ ] PASS  [ ] FAIL
+### Evidence:
+### - /api/mixed_collection_items status:
+### - /api/podcast_collection_items status:
+### - /api/podcast_episode_collection_items status:
+### - /api/podcast_mixed_collection_items status:
+
+### AC-2 Each returns only own type + correct type-specific fields
+### [ ] PASS  [ ] FAIL
+### Evidence:
+### - Checked endpoint:
+### - Type-only validation:
+### - Type-specific field(s) present:
+### - Foreign-type field(s) absent:
+
+### AC-3 Sort, search, collectionId, publication filters work
+### [ ] PASS  [ ] FAIL
+### Evidence:
+### - collectionId filter valid:
+### - search[title] valid:
+### - sort[position] asc valid:
+### - publicationBegin[gte] valid:
+
+### AC-4 Pagination default=30, customizable, capped at 150
+### [ ] PASS  [ ] FAIL
+### Evidence:
+### - default itemsPerPage observed:
+### - custom itemsPerPage=10 observed:
+### - cap itemsPerPage=500 observed (<=150):
+
+### AC-5 Endpoints reject requests without ROLE_LUISTERCURATOR
+### [ ] PASS  [ ] FAIL
+### Evidence:
+### - without token status:
+### - no-role token status:
+
+### AC-6 Generic /api/collection_items pagination customizable up to 150
+### [ ] PASS  [ ] FAIL
+### Evidence:
+### - /api/collection_items default count:
+### - /api/collection_items itemsPerPage=1 count:
+### - /api/collection_items itemsPerPage=500 count (<=150):
+
+### AC-7 New and updated tests pass
+### [ ] PASS  [ ] FAIL
+### Evidence:
+### - Manual HTTP run summary:
+### - Playwright run summary:

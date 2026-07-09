@@ -1,0 +1,327 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Milton\\Documents\\aicelerate\\my-vscode-project\\tests\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "frontend/featured/featured-item.spec.ts",
+      "--grep",
+      "Frontend \\| Uitgelicht: Foundation & shared data shapes",
+      "--reporter=json"
+    ],
+    "configFile": "C:\\Users\\Milton\\Documents\\aicelerate\\my-vscode-project\\tests\\playwright.config.ts",
+    "rootDir": "C:/Users/Milton/Documents/aicelerate/my-vscode-project/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Milton/Documents/aicelerate/my-vscode-project/tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "C:/Users/Milton/Documents/aicelerate/my-vscode-project/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "api/**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/Milton/Documents/aicelerate/my-vscode-project/tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "frontend",
+        "name": "frontend",
+        "testDir": "C:/Users/Milton/Documents/aicelerate/my-vscode-project/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "frontend/**/*.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/Milton/Documents/aicelerate/my-vscode-project/tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "frontend-setup",
+        "name": "frontend-setup",
+        "testDir": "C:/Users/Milton/Documents/aicelerate/my-vscode-project/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "frontend/auth.setup.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "frontend\\featured\\featured-item.spec.ts",
+      "file": "frontend/featured/featured-item.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Frontend | Uitgelicht: Foundation & shared data shapes",
+          "file": "frontend/featured/featured-item.spec.ts",
+          "line": 34,
+          "column": 6,
+          "specs": [
+            {
+              "title": "shared featured item shape is available",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "frontend",
+                  "projectName": "frontend",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-08T16:22:46.790Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cd42074ed52b2dd2e719-76e3caf17461421c35a2",
+              "file": "frontend/featured/featured-item.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "published item is live when now is within publication window",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "frontend",
+                  "projectName": "frontend",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-08T16:22:46.825Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cd42074ed52b2dd2e719-b32d31aadd90da817d20",
+              "file": "frontend/featured/featured-item.spec.ts",
+              "line": 46,
+              "column": 7
+            },
+            {
+              "title": "published item is scheduled when publication window starts in the future",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "frontend",
+                  "projectName": "frontend",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-08T16:22:46.831Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cd42074ed52b2dd2e719-35a5054f1ff1c4e9f999",
+              "file": "frontend/featured/featured-item.spec.ts",
+              "line": 50,
+              "column": 7
+            },
+            {
+              "title": "published item is expired when publication window has ended",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "frontend",
+                  "projectName": "frontend",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-08T16:22:46.837Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cd42074ed52b2dd2e719-ba36769166d9cf701f7b",
+              "file": "frontend/featured/featured-item.spec.ts",
+              "line": 54,
+              "column": 7
+            },
+            {
+              "title": "depublished item is always offline",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "frontend",
+                  "projectName": "frontend",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-08T16:22:46.843Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cd42074ed52b2dd2e719-20138792d5950bff30a1",
+              "file": "frontend/featured/featured-item.spec.ts",
+              "line": 58,
+              "column": 7
+            },
+            {
+              "title": "published item without explicit publication window is treated as live",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "frontend",
+                  "projectName": "frontend",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-08T16:22:46.850Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cd42074ed52b2dd2e719-7a6b2df51d278d017f04",
+              "file": "frontend/featured/featured-item.spec.ts",
+              "line": 68,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-08T16:22:46.469Z",
+    "duration": 412.465,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
