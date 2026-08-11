@@ -1,0 +1,501 @@
+PS C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests> npx playwright
+test "api/api sprint 9" --project=api --reporter=line --output="api/api sprint 9
+/test-results"
+◇ injected env (9) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+Running 78 tests using 1 worker
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+  1) [api] › api\api sprint 9\collections\blocks.spec.ts:132:7 › Blok CRUD-endpo
+ints (NPOLCMS-51) › POST /api/collection-block – maakt een collection-blok aan (
+NPOLCMS-232) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 405
+
+      76 |     data: { title, type },
+      77 |   });
+    > 78 |   expect(response.status()).toBe(201);
+         |                             ^
+      79 |   return response.json();
+      80 | }
+      81 |
+        at createCollection (C:\Users\Milton\Documents\aicelerate\my-vscode-proj
+ect\tests\api\api sprint 9\collections\blocks.spec.ts:78:29)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\collections\blocks.spec.ts:133:24
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-collectio-b0e2
+d-ction-blok-aan-NPOLCMS-232--api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  2) [api] › api\api sprint 9\collections\blocks.spec.ts:260:7 › Collectie en bl
+ok koppeling/ontkoppeling (NPOLCMS-85) › POST /api/collection-block/:id/replace-
+collection – koppelt een collectie aan een blok 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 405
+
+      76 |     data: { title, type },
+      77 |   });
+    > 78 |   expect(response.status()).toBe(201);
+         |                             ^
+      79 |   return response.json();
+      80 | }
+      81 |
+        at createCollection (C:\Users\Milton\Documents\aicelerate\my-vscode-proj
+ect\tests\api\api sprint 9\collections\blocks.spec.ts:78:29)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\collections\blocks.spec.ts:261:27
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-collectio-a96b
+c--een-collectie-aan-een-blok-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+  3) [api] › api\api sprint 9\collections\blocks.spec.ts:286:7 › Collectie en bl
+ok koppeling/ontkoppeling (NPOLCMS-85) › DELETE /api/collection-block/:id – ontk
+oppelt een collectie van een blok 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 405
+
+      76 |     data: { title, type },
+      77 |   });
+    > 78 |   expect(response.status()).toBe(201);
+         |                             ^
+      79 |   return response.json();
+      80 | }
+      81 |
+        at createCollection (C:\Users\Milton\Documents\aicelerate\my-vscode-proj
+ect\tests\api\api sprint 9\collections\blocks.spec.ts:78:29)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\collections\blocks.spec.ts:287:24
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-collectio-0556
+2--een-collectie-van-een-blok-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.e
+nv'] }
+  4) [api] › api\api sprint 9\collections\collection-items-specific-endpoints.sp
+ec.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/mixed-collection-
+items enforces auth 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      419 |
+      420 |         // Ticket AC states 403 for missing role.
+    > 421 |         expect(withoutToken.status()).toBe(403);
+          |                                       ^
+      422 |         expect(withoutRequiredRole.status()).toBe(403);
+      423 |       } finally {
+      424 |         await unauthenticated.dispose();
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\collections\collection-items-specific-endpoints.spec.ts:421:39
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-collectio-7cfc
+c-lection-items-enforces-auth-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+  5) [api] › api\api sprint 9\collections\collection-items-specific-endpoints.sp
+ec.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast-collectio
+n-items enforces auth 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      419 |
+      420 |         // Ticket AC states 403 for missing role.
+    > 421 |         expect(withoutToken.status()).toBe(403);
+          |                                       ^
+      422 |         expect(withoutRequiredRole.status()).toBe(403);
+      423 |       } finally {
+      424 |         await unauthenticated.dispose();
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\collections\collection-items-specific-endpoints.spec.ts:421:39
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-collectio-d305
+d-lection-items-enforces-auth-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  6) [api] › api\api sprint 9\collections\collection-items-specific-endpoints.sp
+ec.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast-episode-c
+ollection-items enforces auth 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      419 |
+      420 |         // Ticket AC states 403 for missing role.
+    > 421 |         expect(withoutToken.status()).toBe(403);
+          |                                       ^
+      422 |         expect(withoutRequiredRole.status()).toBe(403);
+      423 |       } finally {
+      424 |         await unauthenticated.dispose();
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\collections\collection-items-specific-endpoints.spec.ts:421:39
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-collectio-0704
+c-lection-items-enforces-auth-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.en
+v' }
+  7) [api] › api\api sprint 9\collections\collection-items-specific-endpoints.sp
+ec.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast-mixed-col
+lection-items enforces auth 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      419 |
+      420 |         // Ticket AC states 403 for missing role.
+    > 421 |         expect(withoutToken.status()).toBe(403);
+          |                                       ^
+      422 |         expect(withoutRequiredRole.status()).toBe(403);
+      423 |       } finally {
+      424 |         await unauthenticated.dispose();
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\collections\collection-items-specific-endpoints.spec.ts:421:39
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-collectio-4720
+7-lection-items-enforces-auth-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+  8) [api] › api\api sprint 9\collections\collections.spec.ts:117:7 › Collection
+ details (NPOLCMS-217) › GET /api/collections/:id – haalt details van een enkele
+ collectie op 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 405
+
+      67 |     data: { title, type },
+      68 |   });
+    > 69 |   expect(response.status()).toBe(201);
+         |                             ^
+      70 |   return response.json();
+      71 | }
+      72 |
+        at createCollection (C:\Users\Milton\Documents\aicelerate\my-vscode-proj
+ect\tests\api\api sprint 9\collections\collections.spec.ts:69:29)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\collections\collections.spec.ts:118:21
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-collectio-4a9b
+e-van-een-enkele-collectie-op-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.e
+nv'] }
+  9) [api] › api\api sprint 9\collections\collections.spec.ts:127:7 › Collection
+ details (NPOLCMS-217) › GET /api/collections/:id – geeft 404 voor onbekende col
+lectie 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 405
+
+      127 |   test('GET /api/collections/:id – geeft 404 voor onbekende collecti
+e', async () => {
+      128 |     const response = await request.get(`${BASE}/00000000-0000-0000-0
+000-000000000000`);
+    > 129 |     expect(response.status()).toBe(404);
+          |                               ^
+      130 |   });
+      131 | });
+      132 |
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\collections\collections.spec.ts:129:31
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-collectio-8f1b
+a-04-voor-onbekende-collectie-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  10) [api] › api\api sprint 9\collections\collections.spec.ts:144:7 › Volgorde
+van items in een collectie (NPOLCMS-218) › POST /api/collections/:id/configure-c
+ollection-item-positions – stelt de volgorde van items in 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 405
+
+      67 |     data: { title, type },
+      68 |   });
+    > 69 |   expect(response.status()).toBe(201);
+         |                             ^
+      70 |   return response.json();
+      71 | }
+      72 |
+        at createCollection (C:\Users\Milton\Documents\aicelerate\my-vscode-proj
+ect\tests\api\api sprint 9\collections\collections.spec.ts:69:29)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\collections\collections.spec.ts:145:24
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-collectio-a24c
+9-lt-de-volgorde-van-items-in-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.e
+nv'] }
+  11) [api] › api\api sprint 9\collections\collections.spec.ts:168:7 › Podcast C
+ollection feed field (NPOLCMS-197) › POST /api/collections – accepteert feed vel
+d bij aanmaken 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 405
+
+      174 |       },
+      175 |     });
+    > 176 |     expect(response.status()).toBe(201);
+          |                               ^
+      177 |     const body = await response.json();
+      178 |     expect(body).toHaveProperty('id');
+      179 |     expect(body.title).toBe('Podcast feed collectie');
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\collections\collections.spec.ts:176:31
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-collectio-b86e
+e-eert-feed-veld-bij-aanmaken-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+  12) [api] › api\api sprint 9\collections\collections.spec.ts:182:7 › Podcast C
+ollection feed field (NPOLCMS-197) › PUT /api/collections/:id – feed update endp
+oint is niet beschikbaar 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 405
+
+      67 |     data: { title, type },
+      68 |   });
+    > 69 |   expect(response.status()).toBe(201);
+         |                             ^
+      70 |   return response.json();
+      71 | }
+      72 |
+        at createCollection (C:\Users\Milton\Documents\aicelerate\my-vscode-proj
+ect\tests\api\api sprint 9\collections\collections.spec.ts:69:29)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\collections\collections.spec.ts:183:21
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-collectio-2b35
+c-ndpoint-is-niet-beschikbaar-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+  13) [api] › api\api sprint 9\podcast-episodes\podcast-episodes.ids-filter.spec
+.ts:232:7 › Podcast episodes ids[] filter (NPOLCMS-275) › GET /api/podcast-episo
+des - malformed ids[] elements are dropped (no 500) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+      242 |     );
+      243 |
+    > 244 |     expect(response.status()).toBe(200);
+          |                               ^
+      245 |     const body = await response.json();
+      246 |     const returnedIds = collectionItems(body)
+      247 |       .map(readId)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\podcast-episodes\podcast-episodes.ids-filter.spec.ts:244:31
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-podcast-e-1bf5
+2-lements-are-dropped-no-500--api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  14) [api] › api\api sprint 9\podcast-episodes\podcast-episodes.ids-filter.spec
+.ts:253:7 › Podcast episodes ids[] filter (NPOLCMS-275) › GET /api/podcast-episo
+des - unauthenticated request is rejected with 403 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      255 |     try {
+      256 |       const response = await unauthenticated.get(withQuery(PODCAST_E
+PISODES_BASE, [['ids[]', '00000000-0000-0000-0000-000000000000']]));
+    > 257 |       expect(response.status()).toBe(403);
+          |                                 ^
+      258 |     } finally {
+      259 |       await unauthenticated.dispose();
+      260 |     }
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\podcast-episodes\podcast-episodes.ids-filter.spec.ts:257:33
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-podcast-e-b01c
+c-equest-is-rejected-with-403-api\error-context.md
+
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+  15) [api] › api\api sprint 9\podcast-episodes\podcast-episodes.ids-filter.spec
+.ts:263:7 › Podcast episodes ids[] filter (NPOLCMS-275) › GET /api/podcast-episo
+des - unauthorized token is rejected with 403 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      265 |     try {
+      266 |       const response = await unauthorized.get(withQuery(PODCAST_EPIS
+ODES_BASE, [['ids[]', '00000000-0000-0000-0000-000000000000']]));
+    > 267 |       expect(response.status()).toBe(403);
+          |                                 ^
+      268 |     } finally {
+      269 |       await unauthorized.dispose();
+      270 |     }
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\podcast-episodes\podcast-episodes.ids-filter.spec.ts:267:33
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-podcast-e-c59a
+4--token-is-rejected-with-403-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.e
+nv'] }
+  16) [api] › api\api sprint 9\podcasts\podcasts.ids-filter.spec.ts:191:7 › Podc
+asts ids[] filter (NPOLCMS-275) › GET /api/podcasts - malformed ids[] elements a
+re dropped (no 500) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+      201 |     );
+      202 |
+    > 203 |     expect(response.status()).toBe(200);
+          |                               ^
+      204 |     const body = await response.json();
+      205 |     const returnedIds = collectionItems(body)
+      206 |       .map(readId)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\podcasts\podcasts.ids-filter.spec.ts:203:31
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-podcasts--8713
+6-lements-are-dropped-no-500--api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  17) [api] › api\api sprint 9\podcasts\podcasts.ids-filter.spec.ts:212:7 › Podc
+asts ids[] filter (NPOLCMS-275) › GET /api/podcasts - unauthenticated request is
+ rejected with 403 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      214 |     try {
+      215 |       const response = await unauthenticated.get(withQuery(PODCASTS_
+BASE, [['ids[]', '00000000-0000-0000-0000-000000000000']]));
+    > 216 |       expect(response.status()).toBe(403);
+          |                                 ^
+      217 |     } finally {
+      218 |       await unauthenticated.dispose();
+      219 |     }
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\podcasts\podcasts.ids-filter.spec.ts:216:33
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-podcasts--3a74
+c-equest-is-rejected-with-403-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  18) [api] › api\api sprint 9\podcasts\podcasts.ids-filter.spec.ts:222:7 › Podc
+asts ids[] filter (NPOLCMS-275) › GET /api/podcasts - unauthorized token is reje
+cted with 403 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      224 |     try {
+      225 |       const response = await unauthorized.get(withQuery(PODCASTS_BAS
+E, [['ids[]', '00000000-0000-0000-0000-000000000000']]));
+    > 226 |       expect(response.status()).toBe(403);
+          |                                 ^
+      227 |     } finally {
+      228 |       await unauthorized.dispose();
+      229 |     }
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\api
+sprint 9\podcasts\podcasts.ids-filter.spec.ts:226:33
+
+    Error Context: api\api sprint 9\test-results\api-api sprint 9-podcasts--b57b
+d--token-is-rejected-with-403-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+  18 failed
+    [api] › api\api sprint 9\collections\blocks.spec.ts:132:7 › Blok CRUD-endpoi
+nts (NPOLCMS-51) › POST /api/collection-block – maakt een collection-blok aan (N
+POLCMS-232) 
+    [api] › api\api sprint 9\collections\blocks.spec.ts:260:7 › Collectie en blo
+k koppeling/ontkoppeling (NPOLCMS-85) › POST /api/collection-block/:id/replace-c
+ollection – koppelt een collectie aan een blok 
+    [api] › api\api sprint 9\collections\blocks.spec.ts:286:7 › Collectie en blo
+k koppeling/ontkoppeling (NPOLCMS-85) › DELETE /api/collection-block/:id – ontko
+ppelt een collectie van een blok 
+    [api] › api\api sprint 9\collections\collection-items-specific-endpoints.spe
+c.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/mixed-collection-i
+tems enforces auth 
+    [api] › api\api sprint 9\collections\collection-items-specific-endpoints.spe
+c.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast-collection
+-items enforces auth 
+    [api] › api\api sprint 9\collections\collection-items-specific-endpoints.spe
+c.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast-episode-co
+llection-items enforces auth 
+    [api] › api\api sprint 9\collections\collection-items-specific-endpoints.spe
+c.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast-mixed-coll
+ection-items enforces auth 
+    [api] › api\api sprint 9\collections\collections.spec.ts:117:7 › Collection
+details (NPOLCMS-217) › GET /api/collections/:id – haalt details van een enkele
+collectie op 
+    [api] › api\api sprint 9\collections\collections.spec.ts:127:7 › Collection
+details (NPOLCMS-217) › GET /api/collections/:id – geeft 404 voor onbekende coll
+ectie 
+    [api] › api\api sprint 9\collections\collections.spec.ts:144:7 › Volgorde va
+n items in een collectie (NPOLCMS-218) › POST /api/collections/:id/configure-col
+lection-item-positions – stelt de volgorde van items in 
+    [api] › api\api sprint 9\collections\collections.spec.ts:168:7 › Podcast Col
+lection feed field (NPOLCMS-197) › POST /api/collections – accepteert feed veld
+bij aanmaken 
+    [api] › api\api sprint 9\collections\collections.spec.ts:182:7 › Podcast Col
+lection feed field (NPOLCMS-197) › PUT /api/collections/:id – feed update endpoi
+nt is niet beschikbaar 
+    [api] › api\api sprint 9\podcast-episodes\podcast-episodes.ids-filter.spec.t
+s:232:7 › Podcast episodes ids[] filter (NPOLCMS-275) › GET /api/podcast-episode
+s - malformed ids[] elements are dropped (no 500) 
+    [api] › api\api sprint 9\podcast-episodes\podcast-episodes.ids-filter.spec.t
+s:253:7 › Podcast episodes ids[] filter (NPOLCMS-275) › GET /api/podcast-episode
+s - unauthenticated request is rejected with 403 
+    [api] › api\api sprint 9\podcast-episodes\podcast-episodes.ids-filter.spec.t
+s:263:7 › Podcast episodes ids[] filter (NPOLCMS-275) › GET /api/podcast-episode
+s - unauthorized token is rejected with 403 
+    [api] › api\api sprint 9\podcasts\podcasts.ids-filter.spec.ts:191:7 › Podcas
+ts ids[] filter (NPOLCMS-275) › GET /api/podcasts - malformed ids[] elements are
+ dropped (no 500) 
+    [api] › api\api sprint 9\podcasts\podcasts.ids-filter.spec.ts:212:7 › Podcas
+ts ids[] filter (NPOLCMS-275) › GET /api/podcasts - unauthenticated request is r
+ejected with 403 
+    [api] › api\api sprint 9\podcasts\podcasts.ids-filter.spec.ts:222:7 › Podcas
+ts ids[] filter (NPOLCMS-275) › GET /api/podcasts - unauthorized token is reject
+ed with 403 
+  1 skipped
+  59 passed (40.4s)

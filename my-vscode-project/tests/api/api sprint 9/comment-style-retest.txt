@@ -1,0 +1,17 @@
+Manual comment-style retest
+base=https://tst.luister-cms.api.npox.nl
+date=2026-08-10T21:44:31.787Z
+274-1A no token | /api/podcast-episode-collection-items | HTTP 401 | {"title":"An error occurred","detail":"Full authentication is required to access this resource.","status":401,"type":"\/errors\/401"}
+274-1B no-role token | /api/podcast-episode-collection-items | SKIP (API_TOKEN_NO_ROLE missing)
+274-2 data shape | /api/podcast-episode-collection-items?collectionId=00000000-0000-0000-0000-000000000000 | HTTP 200 | {"items":[],"totalItems":0.0,"currentPage":1.0,"itemsPerPage":30.0}
+274-3A pagination default | /api/mixed-collection-items | HTTP 200 | {"items":[{"podcastEpisodeId":"e208408a-177e-3df9-9d1b-e9008649032e","podcastId":null,"concertId":null,"customUrl":null,"id":"02d56d49-979d-3866-adaa-55ed04e2ea1d","collectionId":"
+274-3B pagination custom | /api/mixed-collection-items?itemsPerPage=10 | HTTP 200 | {"items":[{"podcastEpisodeId":"e208408a-177e-3df9-9d1b-e9008649032e","podcastId":null,"concertId":null,"customUrl":null,"id":"02d56d49-979d-3866-adaa-55ed04e2ea1d","collectionId":"
+274-3C generic cap | /api/collection-items?itemsPerPage=500 | HTTP 200 | {"items":[{"type":"mixed","id":"02d56d49-979d-3866-adaa-55ed04e2ea1d","collectionId":"53823e5d-2388-37b7-b115-a5bb9de932a8","title":"Suscipit qui.","publicationBegin":"2026-07-16T0
+274-4 combined filter | /api/podcast-collection-items?collectionId=00000000-0000-0000-0000-000000000000&search[title]=Test&sort[position]=asc&publicationBegin[gte]=2026-01-01T00:00:00Z | HTTP 200 | {"items":[],"totalItems":0.0,"currentPage":1.0,"itemsPerPage":30.0}
+275-1 ids filter podcasts | /api/podcasts?ids[]=8831fdac-65a3-45a5-abd0-01b2789bbe3a&ids[]=2bdbcb7c-54d5-4db9-8c0f-f6df2f5d54fd | HTTP 200 | {"items":[],"totalItems":0.0,"currentPage":1.0,"itemsPerPage":30.0}
+275-2 ids+search podcasts | /api/podcasts?ids[]=8831fdac-65a3-45a5-abd0-01b2789bbe3a&ids[]=2bdbcb7c-54d5-4db9-8c0f-f6df2f5d54fd&search[title]=Nieuws | HTTP 200 | {"items":[],"totalItems":0.0,"currentPage":1.0,"itemsPerPage":30.0}
+275-3 ids+sort podcasts | /api/podcasts?ids[]=8831fdac-65a3-45a5-abd0-01b2789bbe3a&ids[]=2bdbcb7c-54d5-4db9-8c0f-f6df2f5d54fd&sort[title]=asc | HTTP 200 | {"items":[],"totalItems":0.0,"currentPage":1.0,"itemsPerPage":30.0}
+275-4 malformed ids podcasts | /api/podcasts?ids[]=8831fdac-65a3-45a5-abd0-01b2789bbe3a&ids[]=not-a-uuid | HTTP 400 | {"title":"An error occurred","detail":"\"not-a-uuid\" is not a valid UUID.","status":400,"type":"\/errors\/400"}
+275-5 malformed ids episodes | /api/podcast-episodes?ids[]=8831fdac-65a3-45a5-abd0-01b2789bbe3a&ids[]=not-a-uuid | HTTP 400 | {"title":"An error occurred","detail":"\"not-a-uuid\" is not a valid UUID.","status":400,"type":"\/errors\/400"}
+275-6 podcasts no token | /api/podcasts?ids[]=00000000-0000-0000-0000-000000000000 | HTTP 401 | {"title":"An error occurred","detail":"Full authentication is required to access this resource.","status":401,"type":"\/errors\/401"}
+275-7 episodes no token | /api/podcast-episodes?ids[]=00000000-0000-0000-0000-000000000000 | HTTP 401 | {"title":"An error occurred","detail":"Full authentication is required to access this resource.","status":401,"type":"\/errors\/401"}

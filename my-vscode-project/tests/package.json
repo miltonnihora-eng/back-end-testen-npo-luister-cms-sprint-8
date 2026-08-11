@@ -21,6 +21,7 @@
     "test:frontend:featured:overview:wiring": "npx playwright test --project=frontend --no-deps frontend/featured/featured-overview.api-wiring.spec.ts --reporter=line",
     "test:frontend:featured:overview:wiring:prep": "npm run token:refresh && npm run auth:capture",
     "test:frontend:featured:overview:wiring:ci": "npm run test:frontend:featured:overview:wiring:prep && npm run test:frontend:featured:overview:wiring",
+    "test:frontend:sprint9:acceptance": "npx playwright test --project=frontend --no-deps frontend/sprint9.acceptance.demo.spec.ts --reporter=line",
     "test:frontend:smoke": "npx playwright test --project=frontend --no-deps frontend/navigation.pom.smoke.spec.ts --reporter=line",
     "test:frontend:smoke:with-auth": "npm run auth:capture && npm run test:frontend:smoke",
     "test:blocks": "npx playwright test api/collections/blocks.spec.ts",

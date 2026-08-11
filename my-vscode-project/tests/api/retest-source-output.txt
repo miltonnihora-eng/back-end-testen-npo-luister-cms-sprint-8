@@ -1,0 +1,715 @@
+◇ injected env (9) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+Running 78 tests using 1 worker
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+  1) [api] › api\collections\blocks.spec.ts:132:7 › Blok CRUD-endpoints (NPOLCMS-51) › POST /api/collection-block – maakt een collection-blok aan (NPOLCMS-232) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+      76 |     data: { title, type },
+      77 |   });
+    > 78 |   expect(response.status()).toBe(201);
+         |                             ^
+      79 |   return response.json();
+      80 | }
+      81 |
+        at createCollection (C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\blocks.spec.ts:78:29)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\blocks.spec.ts:133:24
+
+    Error Context: test-results\api-collections-blocks-Blo-9ff9c-ction-blok-aan-NPOLCMS-232--api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+  2) [api] › api\collections\blocks.spec.ts:260:7 › Collectie en blok koppeling/ontkoppeling (NPOLCMS-85) › POST /api/collection-block/:id/replace-collection – koppelt een collectie aan een blok 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+      76 |     data: { title, type },
+      77 |   });
+    > 78 |   expect(response.status()).toBe(201);
+         |                             ^
+      79 |   return response.json();
+      80 | }
+      81 |
+        at createCollection (C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\blocks.spec.ts:78:29)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\blocks.spec.ts:261:27
+
+    Error Context: test-results\api-collections-blocks-Col-9a880--een-collectie-aan-een-blok-api\error-context.md
+
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+  3) [api] › api\collections\blocks.spec.ts:286:7 › Collectie en blok koppeling/ontkoppeling (NPOLCMS-85) › DELETE /api/collection-block/:id – ontkoppelt een collectie van een blok 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+      76 |     data: { title, type },
+      77 |   });
+    > 78 |   expect(response.status()).toBe(201);
+         |                             ^
+      79 |   return response.json();
+      80 | }
+      81 |
+        at createCollection (C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\blocks.spec.ts:78:29)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\blocks.spec.ts:287:24
+
+    Error Context: test-results\api-collections-blocks-Col-a2531--een-collectie-van-een-blok-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+  4) [api] › api\collections\collection-items-specific-endpoints.spec.ts:387:9 › NPOLCMS-274 collection item endpoints › GET /api/mixed_collection_items is routable 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      387 |     test(`GET ${endpoint.path} is routable`, async () => {
+      388 |       const response = await request.get(endpoint.path);
+    > 389 |       expect(response.status()).toBe(200);
+          |                                 ^
+      390 |
+      391 |       const body = await response.json();
+      392 |       const items = collectionItems(body);
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:389:33
+
+    Error Context: test-results\api-collections-collection-ec7c7-ollection-items-is-routable-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+  5) [api] › api\collections\collection-items-specific-endpoints.spec.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/mixed_collection_items enforces auth 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 404
+
+      419 |
+      420 |         // Ticket AC states 403 for missing role.
+    > 421 |         expect(withoutToken.status()).toBe(403);
+          |                                       ^
+      422 |         expect(withoutRequiredRole.status()).toBe(403);
+      423 |       } finally {
+      424 |         await unauthenticated.dispose();
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:421:39
+
+    Error Context: test-results\api-collections-collection-b8e8c-lection-items-enforces-auth-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  6) [api] › api\collections\collection-items-specific-endpoints.spec.ts:429:9 › NPOLCMS-274 collection item endpoints › GET /api/mixed_collection_items supports filters sort/search/collectionId/publication 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      429 |     test(`GET ${endpoint.path} supports filters sort/search/collectionId/publication`, async () => {
+      430 |       const baselineResponse = await request.get(withQuery(endpoint.path, [['itemsPerPage', '30']]));
+    > 431 |       expect(baselineResponse.status()).toBe(200);
+          |                                         ^
+      432 |       const baselineBody = await baselineResponse.json();
+      433 |       const baselineItems = collectionItems(baselineBody);
+      434 |
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:431:41
+
+    Error Context: test-results\api-collections-collection-2260a-ch-collectionId-publication-api\error-context.md
+
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+  7) [api] › api\collections\collection-items-specific-endpoints.spec.ts:509:9 › NPOLCMS-274 collection item endpoints › GET /api/mixed_collection_items returns type-specific fields beyond generic endpoint 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      509 |     test(`GET ${endpoint.path} returns type-specific fields beyond generic endpoint`, async () => {
+      510 |       const response = await request.get(withQuery(endpoint.path, [['itemsPerPage', '30']]));
+    > 511 |       expect(response.status()).toBe(200);
+          |                                 ^
+      512 |
+      513 |       const body = await response.json();
+      514 |       const items = collectionItems(body);
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:511:33
+
+    Error Context: test-results\api-collections-collection-a7c9a-lds-beyond-generic-endpoint-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+  8) [api] › api\collections\collection-items-specific-endpoints.spec.ts:534:9 › NPOLCMS-274 collection item endpoints › GET /api/mixed_collection_items pagination default/custom/cap and one-call retrieval 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      537 |       const cappedResponse = await request.get(withQuery(endpoint.path, [['itemsPerPage', '200']]));
+      538 |
+    > 539 |       expect(defaultResponse.status()).toBe(200);
+          |                                        ^
+      540 |       expect(customResponse.status()).toBe(200);
+      541 |       expect(cappedResponse.status()).toBe(200);
+      542 |
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:539:40
+
+    Error Context: test-results\api-collections-collection-b975a--cap-and-one-call-retrieval-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+  9) [api] › api\collections\collection-items-specific-endpoints.spec.ts:387:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_collection_items is routable 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      387 |     test(`GET ${endpoint.path} is routable`, async () => {
+      388 |       const response = await request.get(endpoint.path);
+    > 389 |       expect(response.status()).toBe(200);
+          |                                 ^
+      390 |
+      391 |       const body = await response.json();
+      392 |       const items = collectionItems(body);
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:389:33
+
+    Error Context: test-results\api-collections-collection-1915b-ollection-items-is-routable-api\error-context.md
+
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+  10) [api] › api\collections\collection-items-specific-endpoints.spec.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_collection_items enforces auth 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 404
+
+      419 |
+      420 |         // Ticket AC states 403 for missing role.
+    > 421 |         expect(withoutToken.status()).toBe(403);
+          |                                       ^
+      422 |         expect(withoutRequiredRole.status()).toBe(403);
+      423 |       } finally {
+      424 |         await unauthenticated.dispose();
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:421:39
+
+    Error Context: test-results\api-collections-collection-f6b83-lection-items-enforces-auth-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+  11) [api] › api\collections\collection-items-specific-endpoints.spec.ts:429:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_collection_items supports filters sort/search/collectionId/publication 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      429 |     test(`GET ${endpoint.path} supports filters sort/search/collectionId/publication`, async () => {
+      430 |       const baselineResponse = await request.get(withQuery(endpoint.path, [['itemsPerPage', '30']]));
+    > 431 |       expect(baselineResponse.status()).toBe(200);
+          |                                         ^
+      432 |       const baselineBody = await baselineResponse.json();
+      433 |       const baselineItems = collectionItems(baselineBody);
+      434 |
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:431:41
+
+    Error Context: test-results\api-collections-collection-4c77f-ch-collectionId-publication-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+  12) [api] › api\collections\collection-items-specific-endpoints.spec.ts:509:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_collection_items returns type-specific fields beyond generic endpoint 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      509 |     test(`GET ${endpoint.path} returns type-specific fields beyond generic endpoint`, async () => {
+      510 |       const response = await request.get(withQuery(endpoint.path, [['itemsPerPage', '30']]));
+    > 511 |       expect(response.status()).toBe(200);
+          |                                 ^
+      512 |
+      513 |       const body = await response.json();
+      514 |       const items = collectionItems(body);
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:511:33
+
+    Error Context: test-results\api-collections-collection-87426-lds-beyond-generic-endpoint-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+  13) [api] › api\collections\collection-items-specific-endpoints.spec.ts:534:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_collection_items pagination default/custom/cap and one-call retrieval 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      537 |       const cappedResponse = await request.get(withQuery(endpoint.path, [['itemsPerPage', '200']]));
+      538 |
+    > 539 |       expect(defaultResponse.status()).toBe(200);
+          |                                        ^
+      540 |       expect(customResponse.status()).toBe(200);
+      541 |       expect(cappedResponse.status()).toBe(200);
+      542 |
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:539:40
+
+    Error Context: test-results\api-collections-collection-eee55--cap-and-one-call-retrieval-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+  14) [api] › api\collections\collection-items-specific-endpoints.spec.ts:387:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_episode_collection_items is routable 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      387 |     test(`GET ${endpoint.path} is routable`, async () => {
+      388 |       const response = await request.get(endpoint.path);
+    > 389 |       expect(response.status()).toBe(200);
+          |                                 ^
+      390 |
+      391 |       const body = await response.json();
+      392 |       const items = collectionItems(body);
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:389:33
+
+    Error Context: test-results\api-collections-collection-e6094-ollection-items-is-routable-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  15) [api] › api\collections\collection-items-specific-endpoints.spec.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_episode_collection_items enforces auth 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 404
+
+      419 |
+      420 |         // Ticket AC states 403 for missing role.
+    > 421 |         expect(withoutToken.status()).toBe(403);
+          |                                       ^
+      422 |         expect(withoutRequiredRole.status()).toBe(403);
+      423 |       } finally {
+      424 |         await unauthenticated.dispose();
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:421:39
+
+    Error Context: test-results\api-collections-collection-dc427-lection-items-enforces-auth-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+  16) [api] › api\collections\collection-items-specific-endpoints.spec.ts:429:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_episode_collection_items supports filters sort/search/collectionId/publication 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      429 |     test(`GET ${endpoint.path} supports filters sort/search/collectionId/publication`, async () => {
+      430 |       const baselineResponse = await request.get(withQuery(endpoint.path, [['itemsPerPage', '30']]));
+    > 431 |       expect(baselineResponse.status()).toBe(200);
+          |                                         ^
+      432 |       const baselineBody = await baselineResponse.json();
+      433 |       const baselineItems = collectionItems(baselineBody);
+      434 |
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:431:41
+
+    Error Context: test-results\api-collections-collection-12334-ch-collectionId-publication-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+  17) [api] › api\collections\collection-items-specific-endpoints.spec.ts:509:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_episode_collection_items returns type-specific fields beyond generic endpoint 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      509 |     test(`GET ${endpoint.path} returns type-specific fields beyond generic endpoint`, async () => {
+      510 |       const response = await request.get(withQuery(endpoint.path, [['itemsPerPage', '30']]));
+    > 511 |       expect(response.status()).toBe(200);
+          |                                 ^
+      512 |
+      513 |       const body = await response.json();
+      514 |       const items = collectionItems(body);
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:511:33
+
+    Error Context: test-results\api-collections-collection-ffba7-lds-beyond-generic-endpoint-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  18) [api] › api\collections\collection-items-specific-endpoints.spec.ts:534:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_episode_collection_items pagination default/custom/cap and one-call retrieval 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      537 |       const cappedResponse = await request.get(withQuery(endpoint.path, [['itemsPerPage', '200']]));
+      538 |
+    > 539 |       expect(defaultResponse.status()).toBe(200);
+          |                                        ^
+      540 |       expect(customResponse.status()).toBe(200);
+      541 |       expect(cappedResponse.status()).toBe(200);
+      542 |
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:539:40
+
+    Error Context: test-results\api-collections-collection-602e6--cap-and-one-call-retrieval-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+  19) [api] › api\collections\collection-items-specific-endpoints.spec.ts:387:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_mixed_collection_items is routable 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      387 |     test(`GET ${endpoint.path} is routable`, async () => {
+      388 |       const response = await request.get(endpoint.path);
+    > 389 |       expect(response.status()).toBe(200);
+          |                                 ^
+      390 |
+      391 |       const body = await response.json();
+      392 |       const items = collectionItems(body);
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:389:33
+
+    Error Context: test-results\api-collections-collection-c8267-ollection-items-is-routable-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+  20) [api] › api\collections\collection-items-specific-endpoints.spec.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_mixed_collection_items enforces auth 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 404
+
+      419 |
+      420 |         // Ticket AC states 403 for missing role.
+    > 421 |         expect(withoutToken.status()).toBe(403);
+          |                                       ^
+      422 |         expect(withoutRequiredRole.status()).toBe(403);
+      423 |       } finally {
+      424 |         await unauthenticated.dispose();
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:421:39
+
+    Error Context: test-results\api-collections-collection-fa503-lection-items-enforces-auth-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+  21) [api] › api\collections\collection-items-specific-endpoints.spec.ts:429:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_mixed_collection_items supports filters sort/search/collectionId/publication 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      429 |     test(`GET ${endpoint.path} supports filters sort/search/collectionId/publication`, async () => {
+      430 |       const baselineResponse = await request.get(withQuery(endpoint.path, [['itemsPerPage', '30']]));
+    > 431 |       expect(baselineResponse.status()).toBe(200);
+          |                                         ^
+      432 |       const baselineBody = await baselineResponse.json();
+      433 |       const baselineItems = collectionItems(baselineBody);
+      434 |
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:431:41
+
+    Error Context: test-results\api-collections-collection-6ba37-ch-collectionId-publication-api\error-context.md
+
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+  22) [api] › api\collections\collection-items-specific-endpoints.spec.ts:509:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_mixed_collection_items returns type-specific fields beyond generic endpoint 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      509 |     test(`GET ${endpoint.path} returns type-specific fields beyond generic endpoint`, async () => {
+      510 |       const response = await request.get(withQuery(endpoint.path, [['itemsPerPage', '30']]));
+    > 511 |       expect(response.status()).toBe(200);
+          |                                 ^
+      512 |
+      513 |       const body = await response.json();
+      514 |       const items = collectionItems(body);
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:511:33
+
+    Error Context: test-results\api-collections-collection-fd710-lds-beyond-generic-endpoint-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+  23) [api] › api\collections\collection-items-specific-endpoints.spec.ts:534:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_mixed_collection_items pagination default/custom/cap and one-call retrieval 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      537 |       const cappedResponse = await request.get(withQuery(endpoint.path, [['itemsPerPage', '200']]));
+      538 |
+    > 539 |       expect(defaultResponse.status()).toBe(200);
+          |                                        ^
+      540 |       expect(customResponse.status()).toBe(200);
+      541 |       expect(cappedResponse.status()).toBe(200);
+      542 |
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:539:40
+
+    Error Context: test-results\api-collections-collection-f8221--cap-and-one-call-retrieval-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+  24) [api] › api\collections\collection-items-specific-endpoints.spec.ts:561:7 › NPOLCMS-274 collection item endpoints › GET /api/collection_items pagination is client-customizable and capped 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      564 |     const cappedResponse = await request.get(withQuery(GENERIC_COLLECTION_ITEMS, [['itemsPerPage', '200']]));
+      565 |
+    > 566 |     expect(defaultResponse.status()).toBe(200);
+          |                                      ^
+      567 |     expect(onePerPageResponse.status()).toBe(200);
+      568 |     expect(cappedResponse.status()).toBe(200);
+      569 |
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collection-items-specific-endpoints.spec.ts:566:38
+
+    Error Context: test-results\api-collections-collection-2c03d-ent-customizable-and-capped-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+  25) [api] › api\collections\collections.spec.ts:117:7 › Collection details (NPOLCMS-217) › GET /api/collections/:id – haalt details van een enkele collectie op 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+      67 |     data: { title, type },
+      68 |   });
+    > 69 |   expect(response.status()).toBe(201);
+         |                             ^
+      70 |   return response.json();
+      71 | }
+      72 |
+        at createCollection (C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collections.spec.ts:69:29)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collections.spec.ts:118:21
+
+    Error Context: test-results\api-collections-collection-459ea-van-een-enkele-collectie-op-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  26) [api] › api\collections\collections.spec.ts:127:7 › Collection details (NPOLCMS-217) › GET /api/collections/:id – geeft 404 voor onbekende collectie 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 405
+
+      127 |   test('GET /api/collections/:id – geeft 404 voor onbekende collectie', async () => {
+      128 |     const response = await request.get(`${BASE}/00000000-0000-0000-0000-000000000000`);
+    > 129 |     expect(response.status()).toBe(404);
+          |                               ^
+      130 |   });
+      131 | });
+      132 |
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collections.spec.ts:129:31
+
+    Error Context: test-results\api-collections-collection-973f8-04-voor-onbekende-collectie-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+  27) [api] › api\collections\collections.spec.ts:144:7 › Volgorde van items in een collectie (NPOLCMS-218) › POST /api/collections/:id/configure-collection-item-positions – stelt de volgorde van items in 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+      67 |     data: { title, type },
+      68 |   });
+    > 69 |   expect(response.status()).toBe(201);
+         |                             ^
+      70 |   return response.json();
+      71 | }
+      72 |
+        at createCollection (C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collections.spec.ts:69:29)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collections.spec.ts:145:24
+
+    Error Context: test-results\api-collections-collection-04150-lt-de-volgorde-van-items-in-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+  28) [api] › api\collections\collections.spec.ts:168:7 › Podcast Collection feed field (NPOLCMS-197) › POST /api/collection – accepteert feed veld bij aanmaken 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+      174 |       },
+      175 |     });
+    > 176 |     expect(response.status()).toBe(201);
+          |                               ^
+      177 |     const body = await response.json();
+      178 |     expect(body).toHaveProperty('id');
+      179 |     expect(body.title).toBe('Podcast feed collectie');
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collections.spec.ts:176:31
+
+    Error Context: test-results\api-collections-collection-e1382-eert-feed-veld-bij-aanmaken-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  29) [api] › api\collections\collections.spec.ts:182:7 › Podcast Collection feed field (NPOLCMS-197) › PUT /api/collections/:id – feed update endpoint is niet beschikbaar 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+      67 |     data: { title, type },
+      68 |   });
+    > 69 |   expect(response.status()).toBe(201);
+         |                             ^
+      70 |   return response.json();
+      71 | }
+      72 |
+        at createCollection (C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collections.spec.ts:69:29)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\collections\collections.spec.ts:183:21
+
+    Error Context: test-results\api-collections-collection-0ef02-ndpoint-is-niet-beschikbaar-api\error-context.md
+
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+  30) [api] › api\podcast-episodes\podcast-episodes.ids-filter.spec.ts:232:7 › Podcast episodes ids[] filter (NPOLCMS-275) › GET /api/podcast-episodes - malformed ids[] elements are dropped (no 500) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+      242 |     );
+      243 |
+    > 244 |     expect(response.status()).toBe(200);
+          |                               ^
+      245 |     const body = await response.json();
+      246 |     const returnedIds = collectionItems(body)
+      247 |       .map(readId)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\podcast-episodes\podcast-episodes.ids-filter.spec.ts:244:31
+
+    Error Context: test-results\api-podcast-episodes-podca-494d0-lements-are-dropped-no-500--api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+  31) [api] › api\podcast-episodes\podcast-episodes.ids-filter.spec.ts:253:7 › Podcast episodes ids[] filter (NPOLCMS-275) › GET /api/podcast-episodes - unauthenticated request is rejected with 403 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      255 |     try {
+      256 |       const response = await unauthenticated.get(withQuery(PODCAST_EPISODES_BASE, [['ids[]', '00000000-0000-0000-0000-000000000000']]));
+    > 257 |       expect(response.status()).toBe(403);
+          |                                 ^
+      258 |     } finally {
+      259 |       await unauthenticated.dispose();
+      260 |     }
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\podcast-episodes\podcast-episodes.ids-filter.spec.ts:257:33
+
+    Error Context: test-results\api-podcast-episodes-podca-8501b-equest-is-rejected-with-403-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  32) [api] › api\podcast-episodes\podcast-episodes.ids-filter.spec.ts:263:7 › Podcast episodes ids[] filter (NPOLCMS-275) › GET /api/podcast-episodes - unauthorized token is rejected with 403 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      265 |     try {
+      266 |       const response = await unauthorized.get(withQuery(PODCAST_EPISODES_BASE, [['ids[]', '00000000-0000-0000-0000-000000000000']]));
+    > 267 |       expect(response.status()).toBe(403);
+          |                                 ^
+      268 |     } finally {
+      269 |       await unauthorized.dispose();
+      270 |     }
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\podcast-episodes\podcast-episodes.ids-filter.spec.ts:267:33
+
+    Error Context: test-results\api-podcast-episodes-podca-bbf48--token-is-rejected-with-403-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+  33) [api] › api\podcasts\podcasts.ids-filter.spec.ts:191:7 › Podcasts ids[] filter (NPOLCMS-275) › GET /api/podcasts - malformed ids[] elements are dropped (no 500) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+      201 |     );
+      202 |
+    > 203 |     expect(response.status()).toBe(200);
+          |                               ^
+      204 |     const body = await response.json();
+      205 |     const returnedIds = collectionItems(body)
+      206 |       .map(readId)
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\podcasts\podcasts.ids-filter.spec.ts:203:31
+
+    Error Context: test-results\api-podcasts-podcasts.ids--e52a8-lements-are-dropped-no-500--api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+  34) [api] › api\podcasts\podcasts.ids-filter.spec.ts:212:7 › Podcasts ids[] filter (NPOLCMS-275) › GET /api/podcasts - unauthenticated request is rejected with 403 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      214 |     try {
+      215 |       const response = await unauthenticated.get(withQuery(PODCASTS_BASE, [['ids[]', '00000000-0000-0000-0000-000000000000']]));
+    > 216 |       expect(response.status()).toBe(403);
+          |                                 ^
+      217 |     } finally {
+      218 |       await unauthenticated.dispose();
+      219 |     }
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\podcasts\podcasts.ids-filter.spec.ts:216:33
+
+    Error Context: test-results\api-podcasts-podcasts.ids--a34dc-equest-is-rejected-with-403-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+  35) [api] › api\podcasts\podcasts.ids-filter.spec.ts:222:7 › Podcasts ids[] filter (NPOLCMS-275) › GET /api/podcasts - unauthorized token is rejected with 403 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 401
+
+      224 |     try {
+      225 |       const response = await unauthorized.get(withQuery(PODCASTS_BASE, [['ids[]', '00000000-0000-0000-0000-000000000000']]));
+    > 226 |       expect(response.status()).toBe(403);
+          |                                 ^
+      227 |     } finally {
+      228 |       await unauthorized.dispose();
+      229 |     }
+        at C:\Users\Milton\Documents\aicelerate\my-vscode-project\tests\api\podcasts\podcasts.ids-filter.spec.ts:226:33
+
+    Error Context: test-results\api-podcasts-podcasts.ids--75fc4--token-is-rejected-with-403-api\error-context.md
+
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+  35 failed
+    [api] › api\collections\blocks.spec.ts:132:7 › Blok CRUD-endpoints (NPOLCMS-51) › POST /api/collection-block – maakt een collection-blok aan (NPOLCMS-232) 
+    [api] › api\collections\blocks.spec.ts:260:7 › Collectie en blok koppeling/ontkoppeling (NPOLCMS-85) › POST /api/collection-block/:id/replace-collection – koppelt een collectie aan een blok 
+    [api] › api\collections\blocks.spec.ts:286:7 › Collectie en blok koppeling/ontkoppeling (NPOLCMS-85) › DELETE /api/collection-block/:id – ontkoppelt een collectie van een blok 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:387:9 › NPOLCMS-274 collection item endpoints › GET /api/mixed_collection_items is routable 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/mixed_collection_items enforces auth 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:429:9 › NPOLCMS-274 collection item endpoints › GET /api/mixed_collection_items supports filters sort/search/collectionId/publication 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:509:9 › NPOLCMS-274 collection item endpoints › GET /api/mixed_collection_items returns type-specific fields beyond generic endpoint 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:534:9 › NPOLCMS-274 collection item endpoints › GET /api/mixed_collection_items pagination default/custom/cap and one-call retrieval 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:387:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_collection_items is routable 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_collection_items enforces auth 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:429:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_collection_items supports filters sort/search/collectionId/publication 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:509:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_collection_items returns type-specific fields beyond generic endpoint 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:534:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_collection_items pagination default/custom/cap and one-call retrieval 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:387:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_episode_collection_items is routable 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_episode_collection_items enforces auth 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:429:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_episode_collection_items supports filters sort/search/collectionId/publication 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:509:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_episode_collection_items returns type-specific fields beyond generic endpoint 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:534:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_episode_collection_items pagination default/custom/cap and one-call retrieval 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:387:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_mixed_collection_items is routable 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:401:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_mixed_collection_items enforces auth 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:429:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_mixed_collection_items supports filters sort/search/collectionId/publication 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:509:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_mixed_collection_items returns type-specific fields beyond generic endpoint 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:534:9 › NPOLCMS-274 collection item endpoints › GET /api/podcast_mixed_collection_items pagination default/custom/cap and one-call retrieval 
+    [api] › api\collections\collection-items-specific-endpoints.spec.ts:561:7 › NPOLCMS-274 collection item endpoints › GET /api/collection_items pagination is client-customizable and capped 
+    [api] › api\collections\collections.spec.ts:117:7 › Collection details (NPOLCMS-217) › GET /api/collections/:id – haalt details van een enkele collectie op 
+    [api] › api\collections\collections.spec.ts:127:7 › Collection details (NPOLCMS-217) › GET /api/collections/:id – geeft 404 voor onbekende collectie 
+    [api] › api\collections\collections.spec.ts:144:7 › Volgorde van items in een collectie (NPOLCMS-218) › POST /api/collections/:id/configure-collection-item-positions – stelt de volgorde van items in 
+    [api] › api\collections\collections.spec.ts:168:7 › Podcast Collection feed field (NPOLCMS-197) › POST /api/collection – accepteert feed veld bij aanmaken 
+    [api] › api\collections\collections.spec.ts:182:7 › Podcast Collection feed field (NPOLCMS-197) › PUT /api/collections/:id – feed update endpoint is niet beschikbaar 
+    [api] › api\podcast-episodes\podcast-episodes.ids-filter.spec.ts:232:7 › Podcast episodes ids[] filter (NPOLCMS-275) › GET /api/podcast-episodes - malformed ids[] elements are dropped (no 500) 
+    [api] › api\podcast-episodes\podcast-episodes.ids-filter.spec.ts:253:7 › Podcast episodes ids[] filter (NPOLCMS-275) › GET /api/podcast-episodes - unauthenticated request is rejected with 403 
+    [api] › api\podcast-episodes\podcast-episodes.ids-filter.spec.ts:263:7 › Podcast episodes ids[] filter (NPOLCMS-275) › GET /api/podcast-episodes - unauthorized token is rejected with 403 
+    [api] › api\podcasts\podcasts.ids-filter.spec.ts:191:7 › Podcasts ids[] filter (NPOLCMS-275) › GET /api/podcasts - malformed ids[] elements are dropped (no 500) 
+    [api] › api\podcasts\podcasts.ids-filter.spec.ts:212:7 › Podcasts ids[] filter (NPOLCMS-275) › GET /api/podcasts - unauthenticated request is rejected with 403 
+    [api] › api\podcasts\podcasts.ids-filter.spec.ts:222:7 › Podcasts ids[] filter (NPOLCMS-275) › GET /api/podcasts - unauthorized token is rejected with 403 
+  1 skipped
+  42 passed (37.6s)
+
+Command exited with code 1

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testmoment - Nieuwe NPO Luister CMS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f1ea;
+      --panel: #fffdf9;
+      --ink: #1f2933;
+      --muted: #5b6672;
+      --line: #d8cfc2;
+      --accent: #a63f1f;
+      --accent-soft: #f6e3dc;
+      --shadow: 0 18px 40px rgba(31, 41, 51, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(166, 63, 31, 0.12), transparent 28%),
+        linear-gradient(180deg, #f7efe4 0%, var(--bg) 100%);
+    }
+
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+    }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid rgba(166, 63, 31, 0.15);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font: 700 0.82rem/1.1 Arial, Helvetica, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.05;
+      font-weight: 700;
+    }
+
+    .intro {
+      margin: 0;
+      max-width: 72ch;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.6;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 24px 0 0;
+    }
+
+    .meta-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .meta-card dt {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font: 700 0.78rem/1.1 Arial, Helvetica, sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .meta-card dd {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.45;
+    }
+
+    .table-panel {
+      background: var(--panel);
+      border: 1px solid rgba(166, 63, 31, 0.15);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .table-header {
+      padding: 24px 24px 10px;
+    }
+
+    .table-header h2 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+    }
+
+    .table-header p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      padding: 0 0 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1080px;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #f3e3d7;
+      color: #36251e;
+      text-align: left;
+      font: 700 0.86rem/1.2 Arial, Helvetica, sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    th,
+    td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(246, 227, 220, 0.22);
+    }
+
+    tbody tr:hover {
+      background: rgba(166, 63, 31, 0.06);
+    }
+
+    .scenario-code {
+      white-space: nowrap;
+      font: 700 0.92rem/1.2 Arial, Helvetica, sans-serif;
+      color: var(--accent);
+    }
+
+    .scenario-title {
+      min-width: 220px;
+      font-weight: 700;
+    }
+
+    .cell-list {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.55;
+    }
+
+    .cell-list li + li {
+      margin-top: 8px;
+    }
+
+    .cell-copy p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .cell-copy p + p {
+      margin-top: 8px;
+    }
+
+    .notes {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .notes article {
+      background: var(--panel);
+      border: 1px solid rgba(166, 63, 31, 0.15);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .notes h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .notes p,
+    .notes ul {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .notes ul {
+      padding-left: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        padding: 20px 14px 36px;
+      }
+
+      .hero,
+      .table-panel,
+      .notes article {
+        border-radius: 18px;
+      }
+
+      th,
+      td {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">Testverslag</div>
+      <h1>Testmoment - Nieuwe NPO Luister CMS</h1>
+      <dl class="meta-grid">
+        <div class="meta-card">
+          <dt>Datum</dt>
+          <dd>Donderdag 13 augustus 2026</dd>
+        </div>
+        <div class="meta-card">
+          <dt>Tijd</dt>
+          <dd>13:00 - 14:30 uur</dd>
+        </div>
+        <div class="meta-card">
+          <dt>CMS</dt>
+          <dd>Nieuwe NPO Luister CMS</dd>
+        </div>
+        <div class="meta-card">
+          <dt>Scenario's</dt>
+          <dd>17 genummerde testscenario's</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="table-panel">
+      <div class="table-header">
+        <h2>Testmatrix</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Scenario</th>
+              <th scope="col">Titel</th>
+              <th scope="col">Handeling</th>
+              <th scope="col">Verwacht resultaat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="scenario-code">TS-01a</td>
+              <td class="scenario-title">Inloggen starten</td>
+              <td class="cell-copy">
+                <p>Open de browser en navigeer naar de URL van het LUISTER CMS-portaal.</p>
+                <p>Klik op de blauwe knop 'Inloggen met NPO-account'.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De gebruiker wordt veilig doorgestuurd naar de centrale, vertrouwde NPO-inlogomgeving.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-01b</td>
+              <td class="scenario-title">NPO-inlog</td>
+              <td class="cell-copy">
+                <p>Voer het NPO-e-mailadres en wachtwoord in op het beveiligde inlogscherm.</p>
+                <p>Klik op 'Inloggen'.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De inloggegevens worden gecontroleerd. Na een succesvolle authenticatie wordt de gebruiker automatisch teruggestuurd naar het LUISTER CMS en krijgt deze toegang tot het startdashboard.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-01c</td>
+              <td class="scenario-title">Luistercurator: pagina-indeling inzien</td>
+              <td class="cell-copy">
+                <p>Log in via Keycloak SSO met een account met de rol ROLE_CURATOR.</p>
+                <p>Klik in de sidebar op 'Pagina's' en selecteer de Homepage.</p>
+                <p>Controleer of de actieve weergaveblokken correct worden geladen.</p>
+                <p>Probeer een blok te verslepen, een nieuw blok toe te voegen en/of de indeling op te slaan.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De actieve pagina-indeling is zichtbaar, maar kan niet worden aangepast.</p>
+                <p>De knoppen 'Blok toevoegen' en 'Indeling opslaan' zijn disabled of verborgen.</p>
+                <p>Bovenaan de pagina verschijnt een waarschuwingsbanner:</p>
+                <p>'Uitsluitend Administrators mogen de paginalay-out aanpassen.'</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-01d</td>
+              <td class="scenario-title">Administrator: pagina-indeling aanpassen</td>
+              <td class="cell-copy">
+                <p>Log in via Keycloak met een account met de rol ROLE_ADMIN.</p>
+                <p>Ga via het menu naar 'Pagina's' en open de Homepage.</p>
+                <p>Versleep een weergaveblok, bijvoorbeeld 'Featured Block Testing', naar een andere positie.</p>
+                <p>Wijzig de redactionele titel, bijvoorbeeld naar 'Nieuwe handmatige uitlichting herfst'.</p>
+                <p>Klik op 'Indeling opslaan'.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De knop 'Indeling opslaan' is actief en klikbaar.</p>
+                <p>De backend verwerkt de wijziging succesvol (HTTP 200 OK).</p>
+                <p>Er verschijnt een groene succesmelding:</p>
+                <p>'Homepage indeling succesvol gepubliceerd.'</p>
+                <p>De nieuwe indeling is direct zichtbaar op het platform.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-01e</td>
+              <td class="scenario-title">Automatische handtekening</td>
+              <td class="cell-copy">
+                <p>Sla als Redacteur een wijziging op, bijvoorbeeld een gewijzigde titel van een collectie of een aangepast focuspunt van een afbeelding.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De wijziging wordt opgeslagen.</p>
+                <p>De naam van de gebruiker verschijnt automatisch in het overzicht bij de kolom 'Laatst gewijzigd door'.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-02</td>
+              <td class="scenario-title">Lezer: alleen-lezenrechten op collecties</td>
+              <td class="cell-copy">
+                <p>Log in via Keycloak met een account dat uitsluitend de basisrol ROLE_USER heeft.</p>
+                <p>Klik in de linkernavigatie op 'Collecties'.</p>
+                <p>Open een actieve collectie, bijvoorbeeld 'Zomer highlights'.</p>
+                <p>Probeer de naam van de collectie aan te passen of een nieuw audio-item toe te voegen.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De collectiegegevens kunnen worden bekeken, maar niet gewijzigd.</p>
+                <p>De knoppen 'Collectie bewerken' en 'Item toevoegen' zijn disabled.</p>
+                <p>Er verschijnt een rode waarschuwingsbanner:</p>
+                <p>'U heeft geen schrijfrechten voor deze actie.'</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-03</td>
+              <td class="scenario-title">Collectie aanmaken</td>
+              <td class="cell-copy">
+                <p>Stap 1: Start het aanmaken</p>
+                <p>Klik in het linkermenu van het LUISTER CMS op 'Collecties'.</p>
+                <p>Klik rechtsboven op de opvallende knop '+ Nieuwe Collectie'.</p>
+                <p>Stap 2: Vul de basisgegevens in</p>
+                <p>Titel: Typ een herkenbare en duidelijke naam voor de lijst, bijvoorbeeld 'Favoriete Luistertips' of 'Zinderende Zomermix'.</p>
+                <p>Type: Klik op de dropdown en selecteer het type dat past bij de inhoud die je wilt tonen. Het CMS past vervolgens automatisch de juiste regels toe:</p>
+                <p>Podcast-series-collectie: Kies deze optie als de lijst uitsluitend complete podcastseries mag bevatten.</p>
+                <p>Podcast-aflevering-collectie: Kies deze optie als de lijst uitsluitend losse podcastafleveringen mag bevatten.</p>
+                <p>Programma &amp; Podcast-mix (Podcast-mixed): Kies deze optie als je podcastseries en podcastafleveringen flexibel wilt combineren binnen een lijst.</p>
+                <p>Mixed-collectie: Kies deze optie voor de meest brede lijst, bijvoorbeeld voor de hoofdpagina of 'Uitgelicht'-secties. Hierin kun je podcastseries, afleveringen, concerten en handmatige weblinks (custom URL's) met elkaar combineren.</p>
+                <p>Publicatie-window (tijdsplanning):</p>
+                <p>Publicatie Vanaf (optioneel): Vul een datum en tijd in als je wilt dat de complete collectie pas op een specifiek moment in de toekomst live gaat op het platform. Laat je dit veld leeg, dan is de lijst direct actief zodra er items in staan.</p>
+                <p>Publicatie Tot (optioneel): Vul een datum en tijd in als de complete lijst op een vooraf bepaald moment automatisch offline moet gaan.</p>
+                <p>Stap 3: Opslaan</p>
+                <p>Klik onderaan het formulier op 'Opslaan'.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De collectie is nu succesvol aangemaakt!</p>
+                <p>Het CMS opent direct de lege overzichtstabel van de nieuwe collectie. Vanuit dit overzicht kun je meteen via de beschikbare knoppen, zoals 'Podcasts' of 'Programma's', items aan de collectie toevoegen.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-04</td>
+              <td class="scenario-title">Podcastserie toevoegen aan de collectie</td>
+              <td class="cell-copy">
+                <p>Voeg een externe of interne podcast-hoofdserie toe aan jouw gemengde collectie.</p>
+                <p>Stap 1: Open Podcasts</p>
+                <p>Klik op de detailpagina van jouw collectie op de knop 'Podcasts'.</p>
+                <p>Let op: er zijn twee opties zichtbaar: 'Podcasts' en 'Podcastafleveringen'. Kies voor deze handeling 'Podcasts'.</p>
+                <p>Stap 2: Zoek een podcast</p>
+                <p>Klik in de geopende pop-up in de bovenste zoekbalk 'Zoek een Podcast'.</p>
+                <p>Typ de naam van de podcast in, bijvoorbeeld 'Delectus'.</p>
+                <p>Klik op de juiste podcastserie in de suggestielijst.</p>
+                <p>Stap 3: Bevestig de selectie</p>
+                <p>Klik onderaan op de knop 'Bevestig'.</p>
+                <p>Stap 4: Sla de collectie op</p>
+                <p>Klik op de knop 'Opslaan'.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De pop-up sluit zich en de geselecteerde podcastserie staat direct als actieve regel in de collectietabel.</p>
+                <p>Rechtsboven verschijnt de bevestiging:</p>
+                <p>'collectie opgeslagen'</p>
+                <p>En daarmee is de podcastserie succesvol toegevoegd aan de collectielijst!</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-05</td>
+              <td class="scenario-title">Podcastaflevering toevoegen aan de lijst</td>
+              <td class="cell-copy">
+                <p>Voeg een specifieke, losse podcastaflevering toe aan jouw collectielijst.</p>
+                <p>Stap 1: Open Podcastafleveringen</p>
+                <p>Klik op de detailpagina van jouw collectie op de knop 'Podcastafleveringen'.</p>
+                <p>Let op: er zijn twee opties zichtbaar: 'Podcasts' en 'Podcastafleveringen'. Kies voor deze handeling 'Podcastafleveringen'.</p>
+                <p>Stap 2: Zoek een podcastaflevering</p>
+                <p>Klik in de geopende pop-up in de zoekbalk 'Zoek een Podcastaflevering'.</p>
+                <p>Typ de naam of titel van de specifieke aflevering in.</p>
+                <p>Klik op de juiste aflevering in de suggestielijst.</p>
+                <p>Stap 3: Bevestig de selectie</p>
+                <p>Klik onderaan op de knop 'Bevestig'.</p>
+                <p>Stap 4: Sla de collectie op</p>
+                <p>Klik op de knop 'Opslaan'.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De pop-up sluit zich en de geselecteerde podcastaflevering verschijnt direct als actieve regel in de collectietabel.</p>
+                <p>Rechtsboven verschijnt de bevestiging:</p>
+                <p>'collectie opgeslagen'</p>
+                <p>En daarmee is de podcastaflevering succesvol toegevoegd aan de collectielijst!</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-06</td>
+              <td class="scenario-title">Item uit de collectielijst verwijderen</td>
+              <td class="cell-copy">
+                <p>Gebruik deze stappen om een podcast, podcastaflevering of radioprogramma uit een specifieke lijst te verwijderen.</p>
+                <p>Stap 1: Open de collectie</p>
+                <p>Navigeer naar de detailpagina van de collectie waaruit je een item wilt verwijderen.</p>
+                <p>Stap 2: Selecteer het item</p>
+                <p>Zoek in de tabel naar het specifieke item dat je wilt verwijderen.</p>
+                <p>Klik aan de rechterkant van de betreffende regel op het prullenbakicoon of de knop 'Verwijderen'.</p>
+                <p>Stap 3: Bevestig de ontkoppeling</p>
+                <p>Er verschijnt direct een bevestigingsvenster op het scherm.</p>
+                <p>Klik op 'Ja, verwijderen' of 'Bevestig' om de ontkoppeling te bevestigen.</p>
+                <p>Stap 4: Sla de collectie op</p>
+                <p>Klik op de knop 'Opslaan'.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De bevestigingspop-up sluit en het geselecteerde item verdwijnt direct uit de actieve tabelregels.</p>
+                <p>Rechtsboven verschijnt de bevestiging:</p>
+                <p>'collectie opgeslagen'</p>
+                <p>Met deze actie wordt alleen de koppeling binnen deze specifieke collectielijst verwijderd.</p>
+                <p>Het originele bestand - de podcastserie, de losse aflevering of het radioprogramma zelf - blijft volledig onbeschadigd, veilig bewaard en beschikbaar op het NPO-platform en in de algemene bibliotheek.</p>
+                <p>De content kan op een later moment opnieuw aan een andere collectie worden gekoppeld.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-07</td>
+              <td class="scenario-title">Collectietitel wijzigen</td>
+              <td class="cell-copy">
+                <p>Stap 1: Open de collectie</p>
+                <p>Navigeer in het linkermenu naar 'Collecties'.</p>
+                <p>Klik op de collectie die je wilt bewerken om de detailpagina te openen.</p>
+                <p>Stap 2: Pas de titel aan</p>
+                <p>Klik bovenin het scherm in het titel-invoerveld.</p>
+                <p>Selecteer de oude tekst en typ de nieuwe gewenste titel.</p>
+                <p>Stap 3: Opslaan</p>
+                <p>Klik op de knop 'Opslaan'.</p>
+                <p>Je kunt de wijziging ook activeren door buiten het invoerveld te klikken (on-blur).</p>
+              </td>
+              <td class="cell-copy">
+                <p>De wijziging wordt direct verwerkt.</p>
+                <p>Rechtsboven in het scherm verschijnt een groene bevestiging, bijvoorbeeld:</p>
+                <p>'Collectie opgeslagen'</p>
+                <p>De nieuwe titel is vervolgens direct zichtbaar in het CMS en op het platform.</p>
+                <p>Lege titel is niet toegestaan: Het invoerveld mag nooit helemaal leeg worden opgeslagen. Als alle tekst wordt verwijderd, blokkeert het CMS de actie direct. De knop 'Opslaan' wordt dan disabled of er verschijnt een rode waarschuwing met de tekst 'Titel is verplicht'.</p>
+                <p>Volledig veilig voor de inhoud: Het wijzigen van de titel heeft geen invloed op de items die al aan de collectie zijn gekoppeld. Alle koppelingen en de ingestelde sorteervolgorde blijven behouden.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-08</td>
+              <td class="scenario-title">Planning voor de toekomst</td>
+              <td class="cell-copy">
+                <p>Gebruik dit scenario wanneer je content alvast wilt klaarzetten en wilt inplannen voor een later moment.</p>
+                <p>Klik op de detailpagina van de collectie op het pen-icoon (Bewerken) naast het item dat je wilt inplannen.</p>
+                <p>Vul bij het veld 'Publicatie Vanaf' een datum en specifiek tijdstip in die in de toekomst liggen, bijvoorbeeld morgen om 10:00 uur.</p>
+                <p>(Optioneel) Stel bij 'Publicatie Tot' een einddatum in die na de startdatum ligt.</p>
+                <p>Klik op de knop 'Opslaan'.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De status van het item verandert direct naar 'Gepland'.</p>
+                <p>Het item is op dat moment nog onzichtbaar op de website en in de app voor luisteraars.</p>
+                <p>Zodra de ingevoerde startdatum en -tijd exact worden bereikt, activeert de backend de weergave automatisch.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-09</td>
+              <td class="scenario-title">Direct live zetten</td>
+              <td class="cell-copy">
+                <p>Gebruik dit scenario wanneer een item onmiddellijk en zonder einddatum zichtbaar moet zijn voor het publiek.</p>
+                <p>Klik op het pen-icoon (Bewerken) naast het desbetreffende item.</p>
+                <p>Optie A (Aanbevolen): Laat zowel 'Publicatie Vanaf' als 'Publicatie Tot' helemaal leeg.</p>
+                <p>Optie B: Stel 'Publicatie Vanaf' handmatig in op een tijdstip in het verleden, bijvoorbeeld gisteren, en laat 'Publicatie Tot' leeg.</p>
+                <p>Klik op 'Opslaan'.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De status van het item staat of springt direct op 'Online'.</p>
+                <p>Het item is onmiddellijk live zichtbaar op de website en in de app.</p>
+                <p>Het blijft daar onbeperkt online staan totdat je het handmatig bewerkt of verwijdert.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-10</td>
+              <td class="scenario-title">Laten verlopen</td>
+              <td class="cell-copy">
+                <p>Gebruik dit scenario wanneer je een tijdelijke actie of actuele uitzending na een bepaalde periode automatisch of direct onzichtbaar wilt maken.</p>
+                <p>Klik op het pen-icoon (Bewerken) naast het actieve item.</p>
+                <p>Optie A - Automatisch verlopen: Voer bij 'Publicatie Tot' een datum en tijdstip in de nabije toekomst in. Sla dit op. Het systeem houdt het item online totdat dit moment wordt bereikt en deactiveert het item daarna automatisch.</p>
+                <p>Optie B - Direct handmatig offline halen: Voer bij 'Publicatie Tot' een datum en tijdstip in die in het verleden liggen, bijvoorbeeld gisteren. Sla het item op.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De status van het item verandert automatisch of direct na het opslaan naar 'Offline'.</p>
+                <p>Het item wordt onmiddellijk en geruisloos verborgen op de frontend.</p>
+                <p>Luisteraars kunnen de content niet meer via deze collectie bekijken.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-11</td>
+              <td class="scenario-title">Automatische filtering van offline podcasts</td>
+              <td class="cell-copy">
+                <p>Wanneer een podcast offline wordt gehaald, zorgt het platform ervoor dat luisteraars hier niets van merken, terwijl de redacteur in het CMS de volledige controle behoudt.</p>
+                <p>Stap 1: Controleer de startpositie in het CMS</p>
+                <p>Log in op het CMS en klik in het linkermenu op 'Collecties'.</p>
+                <p>Open de specifieke collectie waarin een podcast is gekoppeld.</p>
+                <p>Controleer of de koppeling naar de podcast actief in de tabel staat.</p>
+                <p>Stap 2: De podcast gaat offline</p>
+                <p>Zorg ervoor dat de onderliggende podcast in de backend de status 'unpublished' krijgt en daarmee offline wordt gehaald.</p>
+                <p>Het automatische filter treedt vervolgens in werking. Hiervoor is geen verdere actie in het CMS nodig.</p>
+                <p>Stap 3: Controleer wat de luisteraar ziet</p>
+                <p>Navigeer naar de live luisterpagina, bijvoorbeeld de website of app van NPO Luister, waar de collectie aan het publiek wordt getoond.</p>
+                <p>Bekijk de lijst met getoonde items.</p>
+                <p>Stap 4: Controleer wat de redacteur ziet</p>
+                <p>Ga terug naar het CMS.</p>
+                <p>Ververs de detailpagina van de collectie.</p>
+                <p>Controleer de tabel met alle gekoppelde items.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De offline gehaalde podcast wordt volledig automatisch en geruisloos weggelaten uit de weergave voor de luisteraar.</p>
+                <p>Luisteraars zien geen lege vlakken, foutmeldingen of kapotte links.</p>
+                <p>De koppeling met de offline gehaalde podcast blijft zichtbaar in de tabel voor de redacteur.</p>
+                <p>De redacteur behoudt hiermee de controle en kan de koppeling op een later moment handmatig vervangen of verwijderen.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-12</td>
+              <td class="scenario-title">Afbeelding: focuspunt</td>
+              <td class="cell-copy">
+                <p>Controleer of het focuspunt van een afbeelding correct kan worden ingesteld, opgeslagen en behouden blijft bij verschillende schermformaten.</p>
+                <p>Open de Mediamanager (Bestanden).</p>
+                <p>Selecteer een afbeelding die nog geen aangepast focuspunt heeft en open het focuspunt-bewerkingsscherm.</p>
+                <p>Controleer of de focal-pointmarker standaard in het midden staat (X: 50% / Y: 50%).</p>
+                <p>Klik op een specifieke positie op de afbeelding, bijvoorbeeld X: 30% / Y: 70%.</p>
+                <p>Controleer of de marker en de numerieke invoervelden direct worden bijgewerkt.</p>
+                <p>Klik op 'Opslaan'.</p>
+                <p>Stel vervolgens een ander focuspunt in, bijvoorbeeld X: 25% / Y: 75%, en sla dit op.</p>
+                <p>Maak het browservenster of de afbeeldingscontainer smaller en vervolgens weer breder.</p>
+                <p>Open het focuspunt-bewerkingsscherm opnieuw.</p>
+                <p>Test tot slot de handmatige invoer door X: 65 en Y: 40 in de numerieke velden in te voeren en sla de wijziging op.</p>
+                <p>Test ook ongeldige invoer, zoals waarden boven 100, onder 0 of letters.</p>
+              </td>
+              <td class="cell-copy">
+                <p>Een afbeelding zonder aangepast focuspunt heeft standaard X: 50% / Y: 50%.</p>
+                <p>De focal-pointmarker staat visueel exact in het midden.</p>
+                <p>Bij het klikken op de afbeelding verplaatst de marker direct naar de aangeklikte positie.</p>
+                <p>De numerieke velden worden automatisch bijgewerkt naar de corresponderende percentages.</p>
+                <p>Na het opslaan verschijnt een succesmelding.</p>
+                <p>Bij het opnieuw openen van het asset zijn de opgeslagen waarden nog steeds correct.</p>
+                <p>De opgeslagen percentagewaarden blijven ongewijzigd wanneer het browservenster of de afbeeldingscontainer wordt geresized.</p>
+                <p>De marker blijft op dezelfde relatieve positie ten opzichte van de afbeelding staan.</p>
+                <p>Handmatige invoer van geldige gehele getallen tussen 0 en 100 werkt correct en verplaatst de marker naar de bijbehorende positie.</p>
+                <p>Ongeldige waarden, zoals waarden boven 100, onder 0 of letters, worden geweigerd of afgekapt.</p>
+                <p>Er is geen ongewenste afronding of pixelverschuiving in de opgeslagen waarden.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="scenario-code">TS-13</td>
+              <td class="scenario-title">Categorieen: overzicht en zoeken</td>
+              <td class="cell-copy">
+                <p>Klik in het linkermenu op 'Categorieen'.</p>
+                <p>Typ in de zoekbalk 'muziek'.</p>
+              </td>
+              <td class="cell-copy">
+                <p>De tabel wordt realtime gefilterd op basis van een case-insensitive, gedeeltelijke match.</p>
+                <p>De resultaten tonen alleen de categorieen die aan de ingevoerde zoekterm voldoen.</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="notes" aria-label="Aanvullende notities">
+      <article>
+        <h3>Algemene planningsnotities</h3>
+        <div class="cell-copy">
+          <p>Deze aandachtspunten gelden voor alle testen rondom planning en publicatiestatus.</p>
+          <p>Volledig onafhankelijk: De planningsstatus is uniek per gekoppeld item. Je kunt in een lijst probleemloos geplande, actieve en verlopen items naast elkaar hebben staan.</p>
+          <p>Behoud van brondata: Wanneer een item 'Offline' gaat of handmatig wordt verwijderd, heeft dit geen enkele invloed op het originele audiobestand of de podcast zelf. Deze blijven gewoon live en vindbaar via de zoekfunctie. Alleen de zichtbaarheid binnen deze specifieke collectielijst wordt beeindigd.</p>
+          <p>Tijdzone: Het systeem werkt met een consistente, vaste tijdzone, zodat ingestelde publicatietijden nooit ongewenst verschuiven.</p>
+        </div>
+      </article>
+      <article>
+        <h3>Invulblok voor bevindingen</h3>
+        <div class="cell-copy">
+          <p>Testmoment: Donderdag 13 augustus 2026</p>
+          <p>Tijd: 13:00 - 14:30 uur</p>
+          <p>CMS: Nieuwe NPO Luister CMS</p>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
